@@ -7,21 +7,105 @@
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fb5c1;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;outline:none}.hud{position:fixed;left:14px;top:14px;z-index:5;background:rgba(16,20,23,.86);color:#f7f7f7;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.26);min-width:310px;font-size:13px;line-height:1.5;backdrop-filter:blur(4px)}.title{font-size:15px;font-weight:750;margin-bottom:2px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{opacity:.78}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.22);background:#252c31;color:white;border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:#333d44}.settings{position:fixed;right:14px;top:14px;z-index:8;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:rgba(18,22,26,.95);color:#fff;padding:14px;border:1px solid rgba(255,255,255,.19);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.settings[hidden]{display:none}.settings h2{font-size:17px;margin:0 0 8px}.settingline{display:grid;grid-template-columns:80px 1fr 58px;gap:9px;align-items:center;margin:8px 0}.bindgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.bind{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#20272c;border-radius:8px;padding:6px 8px}.bind button{min-width:82px}.overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.16);color:#fff;text-align:center}.overlay[hidden]{display:none}.enter{background:rgba(14,18,21,.88);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 22px;box-shadow:0 10px 32px rgba(0,0,0,.35);max-width:430px}.enter strong{display:block;font-size:21px;margin-bottom:7px}.enter small{display:block;opacity:.82;line-height:1.55}.reticle{position:fixed;z-index:4;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.reticle:before,.reticle:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.reticle:before{left:8px;top:2px;width:2px;height:14px}.reticle:after{left:2px;top:8px;width:14px;height:2px}.error{color:#ffb7b7}.ok{color:#c7f3c4}
 </style>
+<style>
+/* Mobile controls: desktop layout and mouse controls remain unchanged. */
+.hudHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hudHead .title{margin:0}
+#hudToggle{display:none;white-space:nowrap}
+#mobileControls{display:none}
+body.touch-device,body.touch-device canvas{touch-action:none}
+body.touch-device canvas{width:100vw;height:100dvh}
+body.touch-device .hud{
+  left:8px;right:8px;top:calc(env(safe-area-inset-top) + 8px);
+  width:auto;min-width:0;max-width:none;padding:8px 10px;
+}
+body.touch-device .hudHead .title{font-size:13px}
+body.touch-device #hudToggle{display:block;padding:6px 10px;font-size:12px}
+body.touch-device .hudContent{
+  margin-top:6px;max-height:42dvh;overflow:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+body.touch-device .hud.mobile-collapsed{
+  left:8px;right:auto;width:auto;max-width:calc(100vw - 16px);
+}
+body.touch-device .hud.mobile-collapsed .hudContent{display:none}
+body.touch-device .hud.mobile-collapsed .hudHead .title{display:none}
+body.touch-device #controlHint,
+body.touch-device #mouseState,
+body.touch-device #captureBtn{display:none}
+body.touch-device .hud button{font-size:12px;padding:6px 8px}
+body.touch-device #settings{
+  top:calc(env(safe-area-inset-top) + 54px);left:8px;right:8px;
+  width:auto;max-height:calc(100dvh - 66px);padding:12px;
+}
+body.touch-device #settings .bindgrid,
+body.touch-device #settings > .muted:first-of-type{display:none}
+body.touch-device #mobileControls{
+  display:block;position:fixed;inset:0;z-index:7;pointer-events:none;
+}
+body.touch-device #joystickBase{
+  position:absolute;left:max(18px,env(safe-area-inset-left) + 12px);
+  bottom:max(18px,env(safe-area-inset-bottom) + 14px);
+  width:126px;height:126px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.48);
+  background:rgba(20,28,34,.30);box-shadow:0 4px 18px rgba(0,0,0,.20);
+  pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;
+  color:rgba(255,255,255,.78);font-size:11px;text-shadow:0 1px 3px #000;
+}
+body.touch-device #joystickBase:before{
+  content:"";position:absolute;inset:13px;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.28);pointer-events:none;
+}
+body.touch-device #joystickThumb{
+  position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;
+  transform:translate(-50%,-50%);background:rgba(225,239,247,.68);
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.28);
+  pointer-events:none;
+}
+body.touch-device #joystickBase.active #joystickThumb{background:rgba(235,247,255,.86)}
+body.touch-device #joystickBase span{position:relative;z-index:1;pointer-events:none}
+body.touch-device #mobileLookHint{
+  position:absolute;right:max(14px,env(safe-area-inset-right) + 8px);
+  bottom:max(25px,env(safe-area-inset-bottom) + 20px);
+  color:rgba(255,255,255,.76);font-size:11px;
+  padding:5px 8px;border-radius:8px;background:rgba(15,20,24,.24);
+  text-shadow:0 1px 3px #000;pointer-events:none;
+}
+body.touch-device .reticle{display:none!important}
+@media (orientation:landscape) and (max-height:520px){
+  body.touch-device #joystickBase{width:108px;height:108px;left:max(12px,env(safe-area-inset-left) + 8px);bottom:max(10px,env(safe-area-inset-bottom) + 8px)}
+  body.touch-device #joystickThumb{width:46px;height:46px}
+  body.touch-device .hudContent{max-height:52dvh}
+}
+</style>
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
 <div class="reticle" id="reticle"></div>
-<div class="hud">
-  <div class="title">Campus V179 · 第一人称自由移动</div>
-  <div id="load" class="muted">正在解析内置模型…</div>
-  <div id="coord" class="mono">X 0.0　Y 0.0　Z 0.0</div>
-  <div id="angle" class="mono">水平角 0.0°　俯仰角 0.0°</div>
-  <div id="buildingViews">
-    <div class="row"><button data-building-view="south">南侧道路</button><button data-building-view="foodsite">食堂入口</button><button data-building-view="service">食堂后场</button><button data-building-view="parking">科学楼前场</button></div>
-    <div class="row"><button data-building-view="admin">行政楼外观</button><button data-building-view="hall">行政大厅</button><button data-building-view="dorm">五栋宿舍</button><button data-building-view="corridor">直楼走廊</button><button data-building-view="angledCorridor">折角楼走廊</button><button data-building-view="statue">孔子像</button></div>
+<div class="hud" id="hud">
+  <div class="hudHead">
+    <div class="title">Campus V179 · 第一人称自由移动</div>
+    <button id="hudToggle" type="button" aria-expanded="true">信息 ▾</button>
   </div>
-  <div id="controlHint" class="muted"></div><div id="mouseState" role="status" class="ok">拖动模式：按住画面左键转向</div>
-  <div class="row"><button id="captureBtn">进入鼠标视角</button><button id="teachingBtn">看教学楼</button><button id="overviewBtn">看全校</button><button id="lightingBtn">光影：开</button><button id="plazaBtn">到旗台</button><button id="settingsBtn">设置</button><button id="resetPos">回到教学楼</button></div>
+  <div class="hudContent" id="hudContent">
+    <div id="load" class="muted">正在加载校园模型…</div>
+    <div id="coord" class="mono">X 0.0　Y 0.0　Z 0.0</div>
+    <div id="angle" class="mono">水平角 0.0°　俯仰角 0.0°</div>
+    <div id="buildingViews">
+      <div class="row"><button data-building-view="south">南侧道路</button><button data-building-view="foodsite">食堂入口</button><button data-building-view="service">食堂后场</button><button data-building-view="parking">科学楼前场</button></div>
+      <div class="row"><button data-building-view="admin">行政楼外观</button><button data-building-view="hall">行政大厅</button><button data-building-view="dorm">五栋宿舍</button><button data-building-view="corridor">直楼走廊</button><button data-building-view="angledCorridor">折角楼走廊</button><button data-building-view="statue">孔子像</button></div>
+    </div>
+    <div id="controlHint" class="muted"></div><div id="mouseState" role="status" class="ok">拖动模式：按住画面左键转向</div>
+    <div class="row"><button id="captureBtn">进入鼠标视角</button><button id="teachingBtn">看教学楼</button><button id="overviewBtn">看全校</button><button id="lightingBtn">光影：开</button><button id="plazaBtn">到旗台</button><button id="settingsBtn">设置</button><button id="resetPos">回到教学楼</button></div>
+  </div>
+</div>
+<div id="mobileControls" aria-label="手机触控控制">
+  <div id="joystickBase" aria-label="移动摇杆">
+    <div id="joystickThumb"></div>
+    <span>移动</span>
+  </div>
+  <div id="mobileLookHint">滑动右侧屏幕转向</div>
 </div>
 <div class="settings" id="settings" hidden>
   <h2>控制设置</h2>
@@ -39,7 +123,7 @@
 <div class="overlay" id="overlay" hidden>
   <div class="enter" id="overlayCard">
     <strong>点击进入地图</strong>
-    <small>浏览器要求一次点击后才能捕获鼠标。进入后直接移动鼠标调整视角；按 ESC 立即退出鼠标视角。模型、材质与查看器全部内置，不需要网络或本地服务器。</small>
+    <small>浏览器要求一次点击后才能捕获鼠标。进入后直接移动鼠标调整视角；按 ESC 立即退出鼠标视角。</small>
   </div>
 </div>
 <script>// This file is part of meshoptimizer library and is distributed under the terms of MIT License.
@@ -245,6 +329,21 @@ else (typeof self !== 'undefined' ? self : this).MeshoptDecoder = MeshoptDecoder
 <script>async function initCampus(){
 const canvas=document.getElementById('c'), loadEl=document.getElementById('load'), coordEl=document.getElementById('coord'), angleEl=document.getElementById('angle');
 const overlay=document.getElementById('overlay'), settings=document.getElementById('settings'), reticle=document.getElementById('reticle');
+const touchMode=window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints||0)>0;
+const hud=document.getElementById('hud'),hudToggle=document.getElementById('hudToggle');
+function setHudCollapsed(collapsed){
+  hud.classList.toggle('mobile-collapsed',collapsed);
+  hudToggle.textContent=collapsed?'信息 ＋':'收起 −';
+  hudToggle.setAttribute('aria-expanded',String(!collapsed));
+}
+if(touchMode){
+  document.body.classList.add('touch-device');
+  setHudCollapsed(true);
+  hudToggle.addEventListener('click',()=>setHudCollapsed(!hud.classList.contains('mobile-collapsed')));
+  const sensLabel=document.querySelector('#settings .settingline span');
+  if(sensLabel)sensLabel.textContent='触屏灵敏度';
+}
+
 const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
 if(!gl){loadEl.textContent='当前浏览器不支持 WebGL2，无法打开 3D 场景。';loadEl.className='error';throw new Error('WebGL2 unavailable')}
 let json,bin,draws=[];
@@ -322,7 +421,7 @@ document.getElementById('teleport').onclick=()=>{
  if(Math.abs(x)>2000||Math.abs(y)>2000||z<1.8||z>1000){loadEl.textContent='坐标范围：X/Y ±2000，Z 1.8–1000';loadEl.className='error';return;}
  state.pos=[x,y,z];keys.clear();loadEl.textContent=`已传送到 (${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)})`;loadEl.className='ok';
 };
-function openSettings(){keys.clear();if(document.pointerLockElement)document.exitPointerLock();settings.hidden=false;overlay.hidden=true;document.getElementById('tx').value=state.pos[0].toFixed(1);document.getElementById('ty').value=state.pos[1].toFixed(1);document.getElementById('tz').value=state.pos[2].toFixed(1);syncSettings()}function closeSettings(){rebinding=null;keys.clear();buildBindings();settings.hidden=true;overlay.hidden=true}
+function openSettings(){keys.clear();resetJoystick();if(touchMode)setHudCollapsed(true);if(document.pointerLockElement)document.exitPointerLock();settings.hidden=false;overlay.hidden=true;document.getElementById('tx').value=state.pos[0].toFixed(1);document.getElementById('ty').value=state.pos[1].toFixed(1);document.getElementById('tz').value=state.pos[2].toFixed(1);syncSettings()}function closeSettings(){rebinding=null;keys.clear();buildBindings();settings.hidden=true;overlay.hidden=true}
 document.getElementById('settingsBtn').onclick=openSettings;document.getElementById('closeSettings').onclick=closeSettings;
 function enterPointer(){rebinding=null;keys.clear();settings.hidden=true;if(!canvas.requestPointerLock){loadEl.textContent='浏览器不支持鼠标捕获（Pointer Lock），请使用新版 Chrome / Edge / Firefox。';loadEl.className='error';return}try{const r=canvas.requestPointerLock();if(r&&r.catch)r.catch(err=>{loadEl.textContent='鼠标视角进入失败：'+err.message;loadEl.className='error'})}catch(err){loadEl.textContent='鼠标视角进入失败：'+err.message;loadEl.className='error'}}
 document.getElementById('captureBtn').onclick=enterPointer;
@@ -331,19 +430,61 @@ document.getElementById('teachingBtn').onclick=()=>{rebinding=null;settings.hidd
 const buildingViews={service:{pos:[130,220,115],target:[18,137,2]},statue:{pos:[-10.94,49.6,2.3],target:[-11.1,55.6,2.3]},south:{pos:[123,126,61],target:[62,53,0]},foodsite:{pos:[91,71,8],target:[55,70,6]},parking:{pos:[125,38,2.2],target:[82,17,2.2]},admin:{pos:[42,-41,18],target:[-30,0,10]},hall:{pos:[-25.8,-10,2.1],target:[-34,3.5,2.2]},dorm:{pos:[34,2,100],target:[-57,120,5]},corridor:{pos:[-87.98,131,2.6],target:[-87.98,169,2.6]},angledCorridor:{pos:[-46.46,80,2.6],target:[-46.46,97,2.6]}};
 document.getElementById('buildingViews').addEventListener('click',e=>{const v=buildingViews[e.target.dataset.buildingView];if(!v)return;const d=v.target.map((a,i)=>a-v.pos[i]);state={pos:[...v.pos],yaw:Math.atan2(d[1],d[0]),pitch:Math.atan2(d[2],Math.hypot(d[0],d[1]))};keys.clear();settings.hidden=true;overlay.hidden=true;});
 document.getElementById('plazaBtn').onclick=()=>{state={pos:[0,-40,1.9],yaw:Math.PI/2,pitch:0};keys.clear()};
-let dragging=false,lastDrag=null;
-canvas.addEventListener('pointerdown',e=>{if(document.pointerLockElement||!settings.hidden)return;dragging=true;lastDrag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);canvas.focus()});
-canvas.addEventListener('pointerup',()=>{dragging=false;lastDrag=null});
-canvas.addEventListener('pointercancel',()=>{dragging=false;lastDrag=null});
-canvas.addEventListener('pointermove',e=>{if(!dragging||document.pointerLockElement)return;const k=.00215*prefs.sens;state.yaw-=(e.clientX-lastDrag[0])*k;state.pitch-=(e.clientY-lastDrag[1])*k;state.pitch=Math.max(-Math.PI/2+.015,Math.min(Math.PI/2-.015,state.pitch));lastDrag=[e.clientX,e.clientY]});
+let dragging=false,lastDrag=null,dragPointerId=null;
+let touchMoveX=0,touchMoveY=0;
+const joystickBase=document.getElementById('joystickBase'),joystickThumb=document.getElementById('joystickThumb');
+let joystickPointerId=null;
+function resetJoystick(){
+  joystickPointerId=null;touchMoveX=0;touchMoveY=0;
+  joystickThumb.style.transform='translate(-50%,-50%)';
+  joystickBase.classList.remove('active');
+}
+function moveJoystick(e){
+  const rect=joystickBase.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  const maxR=rect.width*.34,dx=e.clientX-cx,dy=e.clientY-cy,dist=Math.hypot(dx,dy),scale=dist>maxR?maxR/dist:1;
+  const px=dx*scale,py=dy*scale;
+  touchMoveX=px/maxR;touchMoveY=py/maxR;
+  if(Math.hypot(touchMoveX,touchMoveY)<.07)touchMoveX=touchMoveY=0;
+  joystickThumb.style.transform=`translate(calc(-50% + ${px}px),calc(-50% + ${py}px))`;
+}
+joystickBase.addEventListener('pointerdown',e=>{
+  if(!touchMode||e.pointerType==='mouse'||!settings.hidden)return;
+  e.preventDefault();joystickPointerId=e.pointerId;joystickBase.classList.add('active');
+  joystickBase.setPointerCapture(e.pointerId);moveJoystick(e);
+});
+joystickBase.addEventListener('pointermove',e=>{if(e.pointerId===joystickPointerId)moveJoystick(e)});
+function endJoystick(e){if(e.pointerId===joystickPointerId)resetJoystick()}
+joystickBase.addEventListener('pointerup',endJoystick);
+joystickBase.addEventListener('pointercancel',endJoystick);
+joystickBase.addEventListener('lostpointercapture',endJoystick);
+
+canvas.addEventListener('pointerdown',e=>{
+  if(document.pointerLockElement||!settings.hidden||dragging)return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(touchMode&&e.pointerType!=='mouse'&&e.clientX<window.innerWidth*.36)return;
+  dragging=true;dragPointerId=e.pointerId;lastDrag=[e.clientX,e.clientY];
+  canvas.setPointerCapture(e.pointerId);canvas.focus();
+  if(e.cancelable)e.preventDefault();
+});
+function endLook(e){if(e.pointerId===dragPointerId){dragging=false;lastDrag=null;dragPointerId=null}}
+canvas.addEventListener('pointerup',endLook);
+canvas.addEventListener('pointercancel',endLook);
+canvas.addEventListener('lostpointercapture',endLook);
+canvas.addEventListener('pointermove',e=>{
+  if(!dragging||e.pointerId!==dragPointerId||document.pointerLockElement)return;
+  const k=.00215*prefs.sens;
+  state.yaw-=(e.clientX-lastDrag[0])*k;state.pitch-=(e.clientY-lastDrag[1])*k;
+  state.pitch=Math.max(-Math.PI/2+.015,Math.min(Math.PI/2-.015,state.pitch));
+  lastDrag=[e.clientX,e.clientY];
+});
 document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;overlay.hidden=true;reticle.style.display=locked?'block':'none';document.getElementById('mouseState').textContent=locked?'鼠标视角已进入 · ESC / Alt 退出':'拖动模式：按住画面左键转向';if(locked)canvas.focus()});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement!==canvas)return;const k=0.00215*prefs.sens;state.yaw-=e.movementX*k;state.pitch-=e.movementY*k;const lim=Math.PI/2-0.015;state.pitch=Math.max(-lim,Math.min(lim,state.pitch))});
 window.addEventListener('keydown',e=>{if(rebinding){e.preventDefault();if(e.code==='Escape'){rebinding=null;buildBindings();return}if(['AltLeft','AltRight','Tab','MetaLeft','MetaRight','F5','F11','F12'].includes(e.code)){loadEl.textContent='这个键用于退出视角或浏览器操作，请选择其他键';loadEl.className='error';return}const old=prefs.bindings[rebinding],other=Object.keys(prefs.bindings).find(a=>a!==rebinding&&prefs.bindings[a]===e.code);if(other)prefs.bindings[other]=old;prefs.bindings[rebinding]=e.code;rebinding=null;savePrefs();buildBindings();updateHint();return}if(e.code==='AltLeft'||e.code==='AltRight'){if(document.pointerLockElement===canvas)document.exitPointerLock();return}if(e.code==='Escape')return;const tag=(document.activeElement&&document.activeElement.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;if(Object.values(prefs.bindings).includes(e.code))e.preventDefault();keys.add(e.code)});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
 function actionDown(a){return keys.has(prefs.bindings[a])}
 let last=performance.now();
-function update(now){if(!settings.hidden){last=now;return;}let dt=Math.min(0.05,(now-last)/1000);last=now;const f=[Math.cos(state.yaw),Math.sin(state.yaw)],r=[Math.sin(state.yaw),-Math.cos(state.yaw)];let vx=0,vy=0,vz=0;if(actionDown('forward')){vx+=f[0];vy+=f[1]}if(actionDown('backward')){vx-=f[0];vy-=f[1]}if(actionDown('right')){vx+=r[0];vy+=r[1]}if(actionDown('left')){vx-=r[0];vy-=r[1]}if(actionDown('up'))vz+=1;if(actionDown('down'))vz-=1;const l=Math.hypot(vx,vy,vz)||1,s=prefs.speed*dt;state.pos[0]+=vx/l*s;state.pos[1]+=vy/l*s;state.pos[2]=Math.max(1.8,state.pos[2]+vz/l*s)}
+function update(now){if(!settings.hidden){last=now;return;}let dt=Math.min(0.05,(now-last)/1000);last=now;const f=[Math.cos(state.yaw),Math.sin(state.yaw)],r=[Math.sin(state.yaw),-Math.cos(state.yaw)];let vx=0,vy=0,vz=0;if(actionDown('forward')){vx+=f[0];vy+=f[1]}if(actionDown('backward')){vx-=f[0];vy-=f[1]}if(actionDown('right')){vx+=r[0];vy+=r[1]}if(actionDown('left')){vx-=r[0];vy-=r[1]}if(actionDown('up'))vz+=1;if(actionDown('down'))vz-=1;vx+=f[0]*(-touchMoveY)+r[0]*touchMoveX;vy+=f[1]*(-touchMoveY)+r[1]*touchMoveX;const l=Math.hypot(vx,vy,vz)||1,s=prefs.speed*dt;state.pos[0]+=vx/l*s;state.pos[1]+=vy/l*s;state.pos[2]=Math.max(1.8,state.pos[2]+vz/l*s)}
 let frameFence=null,lastFrameState='',firstFramePending=true;
-function render(now){update(now);if(frameFence){const status=gl.clientWaitSync(frameFence,0,0);if(status===gl.TIMEOUT_EXPIRED){requestAnimationFrame(render);return;}gl.deleteSync(frameFence);frameFence=null;if(firstFramePending){firstFramePending=false;loadEl.textContent='模型已载入 · 按住画面左键转向，也可点击“进入鼠标视角”';loadEl.className='ok';}}const dpr=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));const frameState=[...state.pos,state.yaw,state.pitch,prefs.fov,lightingEnabled,w,h].join(',');if(frameState===lastFrameState){requestAnimationFrame(render);return;}if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.76,.82,.85,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(pr);const cp=Math.cos(state.pitch),dir=[cp*Math.cos(state.yaw),cp*Math.sin(state.yaw),Math.sin(state.pitch)],cen=[state.pos[0]+dir[0],state.pos[1]+dir[1],state.pos[2]+dir[2]],V=look(state.pos,cen,[0,0,1]),P=persp((prefs.fov||50)*Math.PI/180,w/h,Math.max(.08,Math.min(2,(state.pos[2]-25)*.04)),1800),VP=mul(P,V);gl.uniform1f(loc.lighting,lightingEnabled?1:0);gl.uniformMatrix4fv(loc.vp,false,new Float32Array(VP));gl.uniformMatrix4fv(loc.lightvp,false,new Float32Array(lightVP));gl.uniform3f(loc.sun,-.42,-.68,.92);gl.uniform3f(loc.eye,...state.pos);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(loc.shadow,0);gl.uniform1f(loc.shadowEnabled,shadowReady?1:0);const ordered=[...draws.filter(d=>!d.transparent),...draws.filter(d=>d.transparent).sort((a,b)=>(b.center[0]-a.center[0])*dir[0]+(b.center[1]-a.center[1])*dir[1]+(b.center[2]-a.center[2])*dir[2])];gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);for(const d of ordered){gl.depthMask(!d.transparent);gl.bindBuffer(gl.ARRAY_BUFFER,d.pb);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);gl.uniform1f(loc.smooth,d.nb?1:0);if(d.nb){gl.bindBuffer(gl.ARRAY_BUFFER,d.nb);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,0,0)}else{gl.disableVertexAttribArray(loc.n);gl.vertexAttrib3f(loc.n,0,0,1)}gl.uniform4fv(loc.c,new Float32Array(d.col));gl.uniform1f(loc.metallic,d.metallic);gl.uniform1f(loc.roughness,d.roughness);if(d.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,d.ib);gl.drawElements(gl.TRIANGLES,d.count,d.itype,0)}else gl.drawArrays(gl.TRIANGLES,0,d.count)}gl.depthMask(true);gl.disable(gl.BLEND);const yd=((state.yaw*180/Math.PI)%360+360)%360,pd=state.pitch*180/Math.PI;coordEl.textContent=`X ${state.pos[0].toFixed(1)}　Y ${state.pos[1].toFixed(1)}　Z ${state.pos[2].toFixed(1)}`;angleEl.textContent=`水平角 ${yd.toFixed(1)}°　俯仰角 ${pd.toFixed(1)}°`;frameFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();lastFrameState=frameState;requestAnimationFrame(render)}
+function render(now){update(now);if(frameFence){const status=gl.clientWaitSync(frameFence,0,0);if(status===gl.TIMEOUT_EXPIRED){requestAnimationFrame(render);return;}gl.deleteSync(frameFence);frameFence=null;if(firstFramePending){firstFramePending=false;loadEl.textContent=touchMode?'模型已载入 · 左侧摇杆移动，滑动右侧屏幕转向':'模型已载入 · 按住画面左键转向，也可点击“进入鼠标视角”';loadEl.className='ok';}}const dpr=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));const frameState=[...state.pos,state.yaw,state.pitch,prefs.fov,lightingEnabled,w,h].join(',');if(frameState===lastFrameState){requestAnimationFrame(render);return;}if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.76,.82,.85,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(pr);const cp=Math.cos(state.pitch),dir=[cp*Math.cos(state.yaw),cp*Math.sin(state.yaw),Math.sin(state.pitch)],cen=[state.pos[0]+dir[0],state.pos[1]+dir[1],state.pos[2]+dir[2]],V=look(state.pos,cen,[0,0,1]),P=persp((prefs.fov||50)*Math.PI/180,w/h,Math.max(.08,Math.min(2,(state.pos[2]-25)*.04)),1800),VP=mul(P,V);gl.uniform1f(loc.lighting,lightingEnabled?1:0);gl.uniformMatrix4fv(loc.vp,false,new Float32Array(VP));gl.uniformMatrix4fv(loc.lightvp,false,new Float32Array(lightVP));gl.uniform3f(loc.sun,-.42,-.68,.92);gl.uniform3f(loc.eye,...state.pos);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(loc.shadow,0);gl.uniform1f(loc.shadowEnabled,shadowReady?1:0);const ordered=[...draws.filter(d=>!d.transparent),...draws.filter(d=>d.transparent).sort((a,b)=>(b.center[0]-a.center[0])*dir[0]+(b.center[1]-a.center[1])*dir[1]+(b.center[2]-a.center[2])*dir[2])];gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);for(const d of ordered){gl.depthMask(!d.transparent);gl.bindBuffer(gl.ARRAY_BUFFER,d.pb);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);gl.uniform1f(loc.smooth,d.nb?1:0);if(d.nb){gl.bindBuffer(gl.ARRAY_BUFFER,d.nb);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,0,0)}else{gl.disableVertexAttribArray(loc.n);gl.vertexAttrib3f(loc.n,0,0,1)}gl.uniform4fv(loc.c,new Float32Array(d.col));gl.uniform1f(loc.metallic,d.metallic);gl.uniform1f(loc.roughness,d.roughness);if(d.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,d.ib);gl.drawElements(gl.TRIANGLES,d.count,d.itype,0)}else gl.drawArrays(gl.TRIANGLES,0,d.count)}gl.depthMask(true);gl.disable(gl.BLEND);const yd=((state.yaw*180/Math.PI)%360+360)%360,pd=state.pitch*180/Math.PI;coordEl.textContent=`X ${state.pos[0].toFixed(1)}　Y ${state.pos[1].toFixed(1)}　Z ${state.pos[2].toFixed(1)}`;angleEl.textContent=`水平角 ${yd.toFixed(1)}°　俯仰角 ${pd.toFixed(1)}°`;frameFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();lastFrameState=frameState;requestAnimationFrame(render)}
 reticle.style.display='none';requestAnimationFrame(render);
 
 }

@@ -1,0 +1,36 @@
+步骤	原位文件或逐面表	集合或精确旧件名	新增网格数或原材质	原三角数	说明
+先检查既有集合	../../../V182_Campus/外景构件/实拍校正单件/操场南路与科学楼停车_原位.blend	01 · 球场南沿浅灰混凝土与接驳	88		只在接果园北口前需要这一子集合；不需另外加停车/宿舍组
+追加集合	S1二层双凹廊口_原位.blend	安装 · S1二层双凹廊口	16		太靠外的窗改为宽、窄深口，保留两邻窗
+追加集合	食堂南尖广场侧上两层双扇小窗_原位.blend	安装 · 食堂南尖广场侧上两层双扇小窗	16		第三、第四层同一个第一湾
+追加集合	果园东北角接球场低横路_原位.blend	安装 · 果园东北角接球场低横路	1		接既有高果园边和 V182 低横路
+追加集合	西南最南Y岔内侧圆鼻与硬路缘_原位.blend	安装 · 西南最南Y岔内侧圆鼻与硬路缘	2		只补圆头内边，无旧件隐藏
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North03_Sill	WEST_S1__stone	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North03_Pane00_1	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North03_Pane00_0	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North03_Frame	East__aluminium	32	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North03_Cross00_0	East__aluminium	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Stile03	East__aluminium	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Stile02	East__aluminium	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Stile01	East__aluminium	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Sill	WEST_S1__stone	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Pane03_1	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Pane03_0	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Pane02_1	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Pane02_0	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Pane01_1	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Pane01_0	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Pane00_1	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Pane00_0	East__grey_glass	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Frame	East__aluminium	32	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Cross03_0	East__aluminium	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Cross02_0	East__aluminium	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Cross01_0	East__aluminium	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Windows_North02_Cross00_0	East__aluminium	12	
+仅隐藏原件	S1二层双凹廊口_遮罩.tsv	S1_F02_East_Room_NorthWall	WEST_S1__white	92	
+仅隐藏原件	食堂南尖广场侧上两层双扇小窗_遮罩.tsv	Facade0_11_0_00_0__34ffeb71	HALL130__clear_glass:12;HALL130__frame:120	132	
+仅隐藏原件	食堂南尖广场侧上两层双扇小窗_遮罩.tsv	Facade0_11_0_00_0__f25f5172	HALL130__clear_glass:12;HALL130__frame:120	132	
+仅隐藏原件	果园东北角接球场低横路_原缘逐面遮罩.json	Kerb_0803	SITE177_kerb	12	保留两侧 0802 / 0808
+仅隐藏原件	果园东北角接球场低横路_原缘逐面遮罩.json	Kerb_0804	SITE177_kerb	12	保留两侧 0802 / 0808
+仅隐藏原件	果园东北角接球场低横路_原缘逐面遮罩.json	Kerb_0805	SITE177_kerb	12	保留两侧 0802 / 0808
+仅隐藏原件	果园东北角接球场低横路_原缘逐面遮罩.json	Kerb_0806	SITE177_kerb	12	保留两侧 0802 / 0808
+仅隐藏原件	果园东北角接球场低横路_原缘逐面遮罩.json	Kerb_0807	SITE177_kerb	12	保留两侧 0802 / 0808

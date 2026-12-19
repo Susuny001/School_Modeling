@@ -1,0 +1,3 @@
+旧件来源	精确对象名	原三角数	原材质或依据	操作
+V199 正式生成	科学楼背面原余墙 · 保留西翼与附房两段已修区域	1086	V199 · SCIENCE_LEGACY_WINDOW_WALL__white	先追加完整 1118 面余墙；1046 原样重放，保留其余V199部件
+原 GLB	Window_000548__a18a2a43	108	SCIENCE_LEGACY_WINDOW_WALL__clear_glass:12;SCIENCE_LEGACY_WINDOW_WALL__offwhite:84;SCIENCE_LEGACY_WINDOW_WALL__stone:12	只遮此窗的108个原三角

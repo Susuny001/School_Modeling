@@ -1,0 +1,6 @@
+object_name	triangle_count	material_triangles	operation
+S1_F04_East_Roof_NorthRim	12	WEST_S1__offwhite:12	HIDE
+S1_F04_East_Roof_MembraneWest	12	WEST_S1__roof:12	HIDE
+S1_F04_East_Roof_GalleryNorth	12	WEST_S1__red2:12	HIDE
+S1_F04_East_Roof_GalleryFace0	12	WEST_S1__red2:12	HIDE
+S1_F04_East_Roof_EndRim	12	WEST_S1__offwhite:12	HIDE

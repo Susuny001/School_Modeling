@@ -1,0 +1,24 @@
+步骤	原位文件或逐面表	集合或精确旧件名	新增网格数或原材质	原三角数	说明
+追加集合	S1东端北屋沿内收折口_原位.blend	安装 · S1东端北屋沿内收折口	5		保持原下承板，替换5件上沿
+追加集合	N1北端西返顶层双凹口_原位.blend	安装 · N1北端西返顶层双凹口	10		真实顶层双凹，保留原低层、64旧洞、屋盖与内隔
+追加集合	N2宿舍西纵红铺南接段_原位.blend	安装 · N2宿舍西纵红铺南接段	1		精确接Y117.853912，保留树脚
+先检查正式已有余墙	../../../V199_Campus/外景构件/科学楼附房下两组顶层宽窗_原位.blend	安装 · 科学楼附房下两组顶层宽窗			只替换一块旧生成余墙，另外43原件保留
+追加集合	科学楼教学侧中层独立高窗_原位.blend	安装 · 科学楼教学侧中层独立高窗	22		完整余墙含1046原样面；真洞与原灰檐分开
+追加集合	旗台广场西南外缘灰石补扇_原位.blend	安装 · 旗台广场西南外缘灰石补扇	2		小于6毫米对缝，原环、树和南扇不动
+仅隐藏实名原件	S1东端北屋沿内收折口_遮罩.tsv	S1_F04_East_Roof_NorthRim	WEST_S1__offwhite:12	12	只替上沿，原下承板保持
+仅隐藏实名原件	S1东端北屋沿内收折口_遮罩.tsv	S1_F04_East_Roof_MembraneWest	WEST_S1__roof:12	12	只替上沿，原下承板保持
+仅隐藏实名原件	S1东端北屋沿内收折口_遮罩.tsv	S1_F04_East_Roof_GalleryNorth	WEST_S1__red2:12	12	只替上沿，原下承板保持
+仅隐藏实名原件	S1东端北屋沿内收折口_遮罩.tsv	S1_F04_East_Roof_GalleryFace0	WEST_S1__red2:12	12	只替上沿，原下承板保持
+仅隐藏实名原件	S1东端北屋沿内收折口_遮罩.tsv	S1_F04_East_Roof_EndRim	WEST_S1__offwhite:12	12	只替上沿，原下承板保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_source_aperture_wall_panel_joints	DormDetail_panel_joint	4508	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_source_aperture_wall	V177_dorm_gray_coat	1312	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_source_window13_transom_02	V177_dorm_aluminium	12	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_source_window13_transom_01	V177_dorm_aluminium	12	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_source_window13_transom_00	V177_dorm_aluminium	12	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_source_window13_mullion_02	V177_dorm_aluminium	12	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_source_window13_mullion_01	V177_dorm_aluminium	12	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_source_window13_mullion_00	V177_dorm_aluminium	12	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_source_window13_glazing	V177_dorm_glass	12	先装同面替代，原64其它开口保持
+仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_sill13	V177_dorm_gray_coat	12	先装同面替代，原64其它开口保持
+仅已装的正式生成余墙	科学楼教学侧中层独立高窗_遮罩.tsv	科学楼背面原余墙 · 保留西翼与附房两段已修区域	V199 · SCIENCE_LEGACY_WINDOW_WALL__white	1086	先追加完整 1118 面余墙；1046 原样重放，保留其余V199部件
+仅隐藏实名原件	科学楼教学侧中层独立高窗_遮罩.tsv	Window_000548__a18a2a43	SCIENCE_LEGACY_WINDOW_WALL__clear_glass:12;SCIENCE_LEGACY_WINDOW_WALL__offwhite:84;SCIENCE_LEGACY_WINDOW_WALL__stone:12	108	只遮此窗的108个原三角

@@ -40,13 +40,15 @@ def embed_deployment(deployment, output, exterior=None):
   if chk.read(4)!=b'glTF':
    raise ValueError('Deployment asset is not a gzip-packed GLB')
  payload=base64.b64encode(packed).decode('ascii')
- stream="new Blob([Uint8Array.from(atob('"+payload+"'),c=>c.charCodeAt(0))]).stream()"
+ stream="(()=>{const s=atob('"+payload+"'),v=new Uint8Array(s.length);for(let i=0;i<s.length;i++)v[i]=s.charCodeAt(i);return new Blob([v]).stream()})()"
  text=text.replace(token,stream,1)
- link=re.compile(r'<a href="\./exterior/"[^>]*>[^<]*</a>')
+ link=re.compile(r'<a [^>]*\bdata-exterior-snapshot="[^"]*"[^>]*>[^<]*</a>')
+ if not link.search(text):
+  link=re.compile(r'<a href="\./exterior/"[^>]*>[^<]*</a>')
  if exterior:
   exterior=Path(exterior).resolve(strict=True)
   rel=quote(Path(os.path.relpath(exterior,start=target.parent.resolve())).as_posix(),safe='/')
-  text=link.sub(lambda m:m.group().replace('./exterior/',rel),text,1)
+  text=link.sub(lambda m:re.sub(r'href="[^"]*"',lambda _:'href="'+rel+'"',m.group(),count=1),text,1)
  else:
   text=link.sub('',text,1)
  target.parent.mkdir(parents=True,exist_ok=True)

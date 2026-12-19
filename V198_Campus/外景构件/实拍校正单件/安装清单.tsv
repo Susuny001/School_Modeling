@@ -34,3 +34,18 @@
 仅隐藏原件	果园东北角接球场低横路_原缘逐面遮罩.json	Kerb_0805	SITE177_kerb	12	保留两侧 0802 / 0808
 仅隐藏原件	果园东北角接球场低横路_原缘逐面遮罩.json	Kerb_0806	SITE177_kerb	12	保留两侧 0802 / 0808
 仅隐藏原件	果园东北角接球场低横路_原缘逐面遮罩.json	Kerb_0807	SITE177_kerb	12	保留两侧 0802 / 0808
+追加集合	六角亭西南拼石到基脚短接_原位.blend	安装 · 六角亭西南拼石到基脚短接	2		止于原亭石基脚，不加台阶
+追加集合	西南最南横向园路近端与草肩_原位.blend	安装 · 西南最南横向园路近端与草肩	2		保留原南 Y 岔，补约6.4米及短草肩
+追加集合	科学楼西尾屋顶白色附室_原位.blend	安装 · 科学楼西尾屋顶白色附室	19		屋面东段不动
+追加集合	F2东翼北端五层宽凹口_原位.blend	安装 · F2东翼北端五层宽凹口	11		五层宽跨；保留相邻窄跨及以下四层
+仅已手装 V191 时隐藏旧集合	../../../V191_Campus/外景构件/实拍校正单件/食堂西北翼低位透明雨篷_原位.blend	安装 · 食堂西北翼低位透明雨篷	16（旧手装网格）		根据旧 blob 880ec0d1815bd33e53732a5a8e1d6bcbd6ff8854 限定，不隐藏任何原正式网格
+追加集合	食堂西北翼雨篷标高与斜拉杆_原位.blend	安装 · 食堂西北翼雨篷标高与斜拉杆	18		只保留这一高度，已手装 V191 才需上行移旧；一杆不镜像
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L5_bay1_vertical_2	V177_dorm_aluminium	12	
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L5_bay1_vertical_1	V177_dorm_aluminium	12	
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L5_bay1_vertical_0	V177_dorm_aluminium	12	
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L5_bay1_horizontal_2	V177_dorm_aluminium	12	
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L5_bay1_horizontal_1	V177_dorm_aluminium	12	
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L5_bay1_horizontal_0	V177_dorm_aluminium	12	
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L5_bay1_glass	V177_dorm_glass	12	
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_exterior_solid_edge7_panel_joints	DormDetail_panel_joint	478	
+仅隐藏原件	F2东翼北端五层宽凹口_遮罩.tsv	F2_exterior_solid_edge7	V177_dorm_gray_coat	212	

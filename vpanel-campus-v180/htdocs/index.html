@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-campus-release="183">
+<html lang="zh-CN" data-campus-release="184">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Campus V183 · 第一人称自由移动</title>
+<title>Campus V184 · 第一人称自由移动</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fb5c1;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;outline:none}.hud{position:fixed;left:14px;top:14px;z-index:5;background:rgba(16,20,23,.86);color:#f7f7f7;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.26);min-width:310px;font-size:13px;line-height:1.5;backdrop-filter:blur(4px)}.title{font-size:15px;font-weight:750;margin-bottom:2px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{opacity:.78}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.22);background:#252c31;color:white;border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:#333d44}.settings{position:fixed;right:14px;top:14px;z-index:8;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:rgba(18,22,26,.95);color:#fff;padding:14px;border:1px solid rgba(255,255,255,.19);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.settings[hidden]{display:none}.settings h2{font-size:17px;margin:0 0 8px}.settingline{display:grid;grid-template-columns:80px 1fr 58px;gap:9px;align-items:center;margin:8px 0}.bindgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.bind{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#20272c;border-radius:8px;padding:6px 8px}.bind button{min-width:82px}.overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.16);color:#fff;text-align:center}.overlay[hidden]{display:none}.enter{background:rgba(14,18,21,.88);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 22px;box-shadow:0 10px 32px rgba(0,0,0,.35);max-width:430px}.enter strong{display:block;font-size:21px;margin-bottom:7px}.enter small{display:block;opacity:.82;line-height:1.55}.reticle{position:fixed;z-index:4;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.reticle:before,.reticle:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.reticle:before{left:8px;top:2px;width:2px;height:14px}.reticle:after{left:2px;top:8px;width:14px;height:2px}.error{color:#ffb7b7}.ok{color:#c7f3c4}
 </style>
@@ -85,7 +85,7 @@ body.touch-device .reticle{display:none!important}
 <div class="reticle" id="reticle"></div>
 <div class="hud" id="hud">
   <div class="hudHead">
-    <div class="title">Campus V183 · 第一人称自由移动</div>
+    <div class="title">Campus V184 · 第一人称自由移动</div>
     <button id="hudToggle" type="button" aria-expanded="true">信息 ▾</button>
   </div>
   <div class="hudContent" id="hudContent">
@@ -675,7 +675,78 @@ if(json.asset?.extras?.native_scene_version===180){
  }catch(e){console.warn('保留 F2 原外檐：'+e.message);}
 }
 
-for(const mesh of json.meshes||[])for(const q of mesh.primitives||[]){if(roofActive&&roofMaterials.has(mesh.name))continue;if(canopySurfaceActive&&canopyOldNames.has(mesh.name))continue;const P=accessor(q.attributes.POSITION),I=gardenArtActive&&gardenIndex.has(mesh.name)?gardenIndex.get(mesh.name):foodhallFitActive&&foodhallIndex.has(mesh.name)?foodhallIndex.get(mesh.name):q.indices!==undefined?accessor(q.indices):null;let col=[.8,.8,.8,1],metallic=0.0,roughness=.72;if(q.material!==undefined){const m=json.materials[q.material],pm=m&&m.pbrMetallicRoughness,f=pm&&pm.baseColorFactor;if(f)col=f;if(json.asset&&json.asset.extras&&json.asset.extras.campus_color_encoding==='LINEAR_GLTFFACTORS_V143')col=col.map((v,i)=>i===3?v:(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055));if(pm&&Number.isFinite(pm.metallicFactor))metallic=pm.metallicFactor;if(pm&&Number.isFinite(pm.roughnessFactor))roughness=pm.roughnessFactor;const tr=m&&m.extensions&&m.extensions.KHR_materials_transmission;if(tr){col=col.slice();col[3]=Math.max(.08,1-.85*tr.transmissionFactor)}}const smooth=q.material!==undefined&&json.materials[q.material].extras?.campus_smooth_shading===true;const dormPanel=json.asset?.extras?.native_scene_version===180&&mesh.name==='V177_dorm_gray_coat';
+
+const sourceFacadeIndices=new Map();
+if(json.asset?.extras?.native_scene_version===180){
+ const hash=d=>{let h=2166136261;for(const b of new Uint8Array(d.buffer,d.byteOffset,d.byteLength))h=Math.imul(h^b,16777619)>>>0;return h;};
+ const linear=json.asset?.extras?.campus_color_encoding==='LINEAR_GLTFFACTORS_V143';
+ const display=col=>linear?col.map((v,i)=>i===3?v:(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055)):col;
+ // Restore the near fascia of the three teaching roofs without altering the adjoining red sides.
+ try{
+  const e={"mesh":"East__redtile","pcount":2664,"icount":4536,"pHash":3932620029,"iHash":388283731,"groups":[["WEST_S1__offwhite",[72,73,74,75,76,77,78,79,80,81,82,83]],["WEST_S2__offwhite",[576,577,578,579,580,581,582,583,584,585,586,587]],["WEST_S3__offwhite",[1080,1081,1082,1083,1084,1085,1086,1087,1088,1089,1090,1091]]]},orig=(json.meshes||[]).find(q=>q.name===e.mesh),q=orig?.primitives?.[0];
+  if(orig?.primitives?.length!==1||!q)throw Error('横檐原批次不存在');
+  const P=accessor(q.attributes.POSITION),idx=new Uint32Array(accessor(q.indices));
+  if(P.length!==e.pcount||idx.length!==e.icount||hash(P)!==e.pHash||hash(idx)!==e.iHash)
+   throw Error('横檐原批次已变化');
+  const take=new Map(),white=[];
+  for(const [paint,mask] of e.groups){
+   if(mask.length!==12)throw Error('横檐匹配数量错误');
+   const mat=json.materials?.find(x=>x.name===paint)?.pbrMetallicRoughness;
+   if(!mat?.baseColorFactor)throw Error('原白色饰面缺失');
+   const vertices=[],indices=[],remap=new Map();
+   for(const k of mask){
+    if(k<0||k>=idx.length/3||take.has(k))throw Error('横檐三角校验错误');
+    take.set(k,1);
+    for(let j=0;j<3;j++){
+     const i=idx[3*k+j];
+     if(!remap.has(i)){remap.set(i,vertices.length/3);vertices.push(P[3*i],P[3*i+1],P[3*i+2]);}
+     indices.push(remap.get(i));
+    }
+   }
+   const pos=new Float32Array(vertices),ix=new Uint16Array(indices),center=[0,0,0];
+   for(let i=0;i<pos.length;i++)center[i%3]+=pos[i]/(pos.length/3);
+   white.push({pb:makeBuf(pos,gl.ARRAY_BUFFER),ib:makeBuf(ix,gl.ELEMENT_ARRAY_BUFFER),
+    nb:null,count:ix.length,itype:gl.UNSIGNED_SHORT,col:display(mat.baseColorFactor),
+    roughness:mat.roughnessFactor??.82,metallic:mat.metallicFactor??0,transparent:false,center});
+  }
+  const keep=new Uint32Array(idx.length-take.size*3);let j=0;
+  for(let i=0;i<idx.length;i+=3)if(!take.has(i/3)){keep[j++]=idx[i];keep[j++]=idx[i+1];keep[j++]=idx[i+2];}
+  if(white.length!==3||take.size!==36||j!==keep.length||gl.getError()!==gl.NO_ERROR)
+   throw Error('三处白横檐未完整准备');
+  sourceFacadeIndices.set(e.mesh,keep);
+  draws.push(...white);triCount+=take.size;
+  canvas.dataset.teachingWhiteEaves='ready';
+  canvas.dataset.teachingWhiteEavesTriangles=String(take.size);
+ }catch(e){console.warn('沿用原横檐：'+e.message);}
+ // Only discard the eight erroneous same-plane X braces. Preserve the existing mullions and V181 overlay.
+ try{
+  const h={"mesh":"HALL130__frame","vertexCount":21418,"indexCount":102672,"ph":4288414679,"ih":2805454071,"marked":[25632,25633,25634,25635,25636,25637,25638,25639,25640,25641,25642,25643,25644,25645,25646,25647,25648,25649,25650,25651,25652,25653,25654,25655,25656,25657,25658,25659,25660,25661,25662,25663,25664,25665,25666,25667,25668,25669,25670,25671,25672,25673,25674,25675,25676,25677,25678,25679,25968,25969,25970,25971,25972,25973,25974,25975,25976,25977,25978,25979,25980,25981,25982,25983,25984,25985,25986,25987,25988,25989,25990,25991,25992,25993,25994,25995,25996,25997,25998,25999,26000,26001,26002,26003,26004,26005,26006,26007,26008,26009,26010,26011,26012,26013,26014,26015,26304,26305,26306,26307,26308,26309,26310,26311,26312,26313,26314,26315,26316,26317,26318,26319,26320,26321,26322,26323,26324,26325,26326,26327,26328,26329,26330,26331,26332,26333,26334,26335,26336,26337,26338,26339,26340,26341,26342,26343,26344,26345,26346,26347,26348,26349,26350,26351,26640,26641,26642,26643,26644,26645,26646,26647,26648,26649,26650,26651,26652,26653,26654,26655,26656,26657,26658,26659,26660,26661,26662,26663,26664,26665,26666,26667,26668,26669,26670,26671,26672,26673,26674,26675,26676,26677,26678,26679,26680,26681,26682,26683,26684,26685,26686,26687,29184,29185,29186,29187,29188,29189,29190,29191,29192,29193,29194,29195,29196,29197,29198,29199,29200,29201,29202,29203,29204,29205,29206,29207,29208,29209,29210,29211,29212,29213,29214,29215,29216,29217,29218,29219,29220,29221,29222,29223,29224,29225,29226,29227,29228,29229,29230,29231,29232,29233,29234,29235,29236,29237,29238,29239,29240,29241,29242,29243,29244,29245,29246,29247,29248,29249,29250,29251,29252,29253,29254,29255,29256,29257,29258,29259,29260,29261,29262,29263,29264,29265,29266,29267,29268,29269,29270,29271,29272,29273,29274,29275,29276,29277,29278,29279,29280,29281,29282,29283,29284,29285,29286,29287,29288,29289,29290,29291,29292,29293,29294,29295,29296,29297,29298,29299,29300,29301,29302,29303,29304,29305,29306,29307,29308,29309,29310,29311,29312,29313,29314,29315,29316,29317,29318,29319,29320,29321,29322,29323,29324,29325,29326,29327,29328,29329,29330,29331,29332,29333,29334,29335,29336,29337,29338,29339,29340,29341,29342,29343,29344,29345,29346,29347,29348,29349,29350,29351,29352,29353,29354,29355,29356,29357,29358,29359,29360,29361,29362,29363,29364,29365,29366,29367,29368,29369,29370,29371,29372,29373,29374,29375]},orig=(json.meshes||[]).find(q=>q.name===h.mesh),q=orig?.primitives?.[0];
+  if(orig?.primitives?.length!==1||!q)throw Error('东山墙外框原批次不存在');
+  const P=accessor(q.attributes.POSITION),I=new Uint32Array(accessor(q.indices));
+  if(P.length/3!==h.vertexCount||I.length!==h.indexCount||hash(P)!==h.ph||hash(I)!==h.ih)
+   throw Error('东山墙外框原批次已变化');
+  const skip=new Set();
+  for(const k of h.marked){
+   if(!Number.isInteger(k)||k<0||k>=I.length/3)throw Error('东斜杆掩码错误');
+   const i=k*3;skip.add(I[i]+','+I[i+1]+','+I[i+2]);
+  }
+  if(skip.size!==384)throw Error('东斜杆掩码不完整');
+  const existing=foodhallFitActive&&foodhallIndex.has(h.mesh)?foodhallIndex.get(h.mesh):I;
+  const left=new Uint32Array(existing.length-3*skip.size);
+  let n=0,r=0;
+  for(let i=0;i<existing.length;i+=3){
+   const q=existing[i]+','+existing[i+1]+','+existing[i+2];
+   if(skip.has(q)){r++;continue;}
+   left[n++]=existing[i];left[n++]=existing[i+1];left[n++]=existing[i+2];
+  }
+  if(r!==skip.size||n!==left.length)throw Error('新旧食堂掩码交叉，未覆写');
+  sourceFacadeIndices.set(h.mesh,left);
+  canvas.dataset.diningEastBraceFinish='ready';
+  canvas.dataset.diningEastBraceTriangles=String(r);
+ }catch(e){console.warn('沿用原东山墙外框：'+e.message);}
+}
+
+for(const mesh of json.meshes||[])for(const q of mesh.primitives||[]){if(roofActive&&roofMaterials.has(mesh.name))continue;if(canopySurfaceActive&&canopyOldNames.has(mesh.name))continue;const P=accessor(q.attributes.POSITION),I=sourceFacadeIndices.has(mesh.name)?sourceFacadeIndices.get(mesh.name):gardenArtActive&&gardenIndex.has(mesh.name)?gardenIndex.get(mesh.name):foodhallFitActive&&foodhallIndex.has(mesh.name)?foodhallIndex.get(mesh.name):q.indices!==undefined?accessor(q.indices):null;let col=[.8,.8,.8,1],metallic=0.0,roughness=.72;if(q.material!==undefined){const m=json.materials[q.material],pm=m&&m.pbrMetallicRoughness,f=pm&&pm.baseColorFactor;if(f)col=f;if(json.asset&&json.asset.extras&&json.asset.extras.campus_color_encoding==='LINEAR_GLTFFACTORS_V143')col=col.map((v,i)=>i===3?v:(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055));if(pm&&Number.isFinite(pm.metallicFactor))metallic=pm.metallicFactor;if(pm&&Number.isFinite(pm.roughnessFactor))roughness=pm.roughnessFactor;const tr=m&&m.extensions&&m.extensions.KHR_materials_transmission;if(tr){col=col.slice();col[3]=Math.max(.08,1-.85*tr.transmissionFactor)}}const smooth=q.material!==undefined&&json.materials[q.material].extras?.campus_smooth_shading===true;const dormPanel=json.asset?.extras?.native_scene_version===180&&mesh.name==='V177_dorm_gray_coat';
 if(dormPanel)canvas.dataset.dormPanelFinish='ready';
 draws.push({dormPanel,nb:smooth?makeBuf(smoothNormals(P,I),gl.ARRAY_BUFFER):null,pb:makeBuf(P,gl.ARRAY_BUFFER),ib:I?makeBuf(I,gl.ELEMENT_ARRAY_BUFFER):null,count:I?I.length:P.length/3,itype:I instanceof Uint32Array?gl.UNSIGNED_INT:I instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_BYTE,col,metallic,roughness,transparent:col[3]<.99,center:(json.accessors[q.attributes.POSITION].min||[0,0,0]).map((v,i)=>(v+(json.accessors[q.attributes.POSITION].max||[0,0,0])[i])/2)});triCount+=Math.floor((I?I.length:P.length/3)/3)}
 // GPU buffers own their uploaded data; discard the CPU decode copies.

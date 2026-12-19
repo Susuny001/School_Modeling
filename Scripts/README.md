@@ -16,7 +16,7 @@
 | 渲染检查时调整观察位置，或套用已经求得的原视频相机 | `python/camera_tools.py` → `camera(cam,pos,target,ortho=False)` / `calibrated(scene,cam,c)` | 在 Blender Python 中调用，传当前场景/相机；c 含 `size,K,R,t,C`。第二个函数沿用项目无畸变、同焦距的相机约定，并比较CV投影与Blender投影；不是自动标定视频的工具。这里只放相机核心，不带旧机位列表、重建场景或渲染任务入口。 |
 | Unity 中只改一个物件的材质，避免同类物件一起变 | `unity/Editor/CampusIndependentMaterial175.cs` | 放进接手工程 Assets 下的 Editor 文件夹，场景中选物件，点 `Campus/V175/选中物件独立材质`。当前 unitypackage 已含同名脚本，有了就不要重复安装。名字保留175，但复制材质/重新绑定的核心在174、175实际复用，后续仍适用。 |
 
-将 htdocs 的当前外景改动一并内嵌为可双击的单文件：`python viewer/embed_model.py --from-deployment 部署包/htdocs 新预览.html`。可用 `--exterior 本地对照.html` 保留外景链接。原部署入口和模型文件不变，输出须是新文件。
+将 htdocs 的当前外景改动一并内嵌为可双击的单文件：`python viewer/embed_model.py --from-deployment 部署包/htdocs 新预览.html`。正式整校的查看界面只更新版本号，原有操作项照旧；改动快照从对应版本目录访问，不在首页或单文件里另设入口。原部署入口和模型文件不变，输出须是新文件。
 
 Blender 的 `python/panel_finish.py` 提供 `add_panel_finish(材质, width, height, seam)`，为现有 Principled 饰面添加窄分缝。不改网格、底色或现有凹凸输入；重复调用不叠加。
 

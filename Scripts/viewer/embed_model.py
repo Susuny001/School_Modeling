@@ -1,7 +1,6 @@
 """Reuse the repeated gzip/Base64 embedding step with file-path arguments."""
 from pathlib import Path
-import argparse,base64,gzip,re,os
-from urllib.parse import quote
+import argparse,base64,gzip,re
 
 def embed_model(template,glb,output):
  text=Path(template).read_text(encoding='utf-8')
@@ -18,7 +17,7 @@ def embed_model(template,glb,output):
  target.parent.mkdir(parents=True,exist_ok=True);target.write_text(text,encoding='utf-8')
 
 def embed_deployment(deployment, output, exterior=None):
- """Inline an existing deployment binary in a new offline HTML; do not modify inputs."""
+ """Inline deployment data without adding preview links to the user interface."""
  root=Path(deployment).resolve()
  source=root/'index.html'
  model=root/'assets'/'campus-model.bin'
@@ -42,15 +41,9 @@ def embed_deployment(deployment, output, exterior=None):
  payload=base64.b64encode(packed).decode('ascii')
  stream="(()=>{const s=atob('"+payload+"'),v=new Uint8Array(s.length);for(let i=0;i<s.length;i++)v[i]=s.charCodeAt(i);return new Blob([v]).stream()})()"
  text=text.replace(token,stream,1)
- link=re.compile(r'<a [^>]*\bdata-exterior-snapshot="[^"]*"[^>]*>[^<]*</a>')
- if not link.search(text):
-  link=re.compile(r'<a href="\./exterior/"[^>]*>[^<]*</a>')
- if exterior:
-  exterior=Path(exterior).resolve(strict=True)
-  rel=quote(Path(os.path.relpath(exterior,start=target.parent.resolve())).as_posix(),safe='/')
-  text=link.sub(lambda m:re.sub(r'href="[^"]*"',lambda _:'href="'+rel+'"',m.group(),count=1),text,1)
- else:
-  text=link.sub('',text,1)
+ # Archive commands may still pass exterior, but keep comparisons outside the viewer.
+ snapshot_link = r'<a\b(?=[^>]*(?:\bdata-exterior-snapshot="[^"]*"|\bhref="\./exterior/"))[^>]*>[^<]*</a>'
+ text=re.sub(snapshot_link,'',text)
  target.parent.mkdir(parents=True,exist_ok=True)
  with target.open('x',encoding='utf-8') as out:
   out.write(text)
@@ -59,7 +52,7 @@ if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('input',help='GLB, or htdocs folder with --from-deployment')
  p.add_argument('output');p.add_argument('--from-deployment',action='store_true')
- p.add_argument('--exterior',help='Optional local exterior comparison HTML')
+ p.add_argument('--exterior',help=argparse.SUPPRESS)  # legacy command-line compatibility
  a=p.parse_args()
  if a.from_deployment:
   embed_deployment(a.input,a.output,a.exterior)

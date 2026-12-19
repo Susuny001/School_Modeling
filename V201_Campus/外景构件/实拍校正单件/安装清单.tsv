@@ -22,3 +22,16 @@
 仅隐藏实名原件	N1北端西返顶层双凹口_遮罩.tsv	N1_west_L5_sill13	V177_dorm_gray_coat	12	先装同面替代，原64其它开口保持
 仅已装的正式生成余墙	科学楼教学侧中层独立高窗_遮罩.tsv	科学楼背面原余墙 · 保留西翼与附房两段已修区域	V199 · SCIENCE_LEGACY_WINDOW_WALL__white	1086	先追加完整 1118 面余墙；1046 原样重放，保留其余V199部件
 仅隐藏实名原件	科学楼教学侧中层独立高窗_遮罩.tsv	Window_000548__a18a2a43	SCIENCE_LEGACY_WINDOW_WALL__clear_glass:12;SCIENCE_LEGACY_WINDOW_WALL__offwhite:84;SCIENCE_LEGACY_WINDOW_WALL__stone:12	108	只遮此窗的108个原三角
+追加集合	F2东翼北端四层宽凹口_原位.blend	安装 · F2东翼北端四层宽凹口	13		四层真实回壁与后窗，整墙、原洞和已有五层局部保持
+追加集合	N1宿舍北门旧铺外接段_原位.blend	安装 · N1宿舍北门旧铺外接段	1		旧砖精确接Y180.145813/顶Z.175，不跨北侧已降地
+先保留或安装已交原位件	../../../V190_Campus/外景构件/实拍校正单件/体育东双场北沿顺直接沿板_原位.blend	安装 · 体育东双场北沿顺直接沿板			同原地补上板至Y248；不替换东双场原白线
+追加集合	东双场北外青绿肩近接段_原位.blend	安装 · 东双场北外青绿肩近接段	1		贴原track_apron及Y248侧边，保持Z.110与上层.140分开
+追加集合	联方亭东侧台脚拼石散水_原位.blend	安装 · 联方亭东侧台脚拼石散水	2		保留2.2毫米原石台侧缝及原树、旧连错屋顶
+仅隐藏实名原件	F2东翼北端四层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L4_bay1_vertical_3	V177_dorm_aluminium	12	只替四层原平窗原面；原墙、其它洞和五层不遮罩
+仅隐藏实名原件	F2东翼北端四层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L4_bay1_vertical_2	V177_dorm_aluminium	12	只替四层原平窗原面；原墙、其它洞和五层不遮罩
+仅隐藏实名原件	F2东翼北端四层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L4_bay1_vertical_1	V177_dorm_aluminium	12	只替四层原平窗原面；原墙、其它洞和五层不遮罩
+仅隐藏实名原件	F2东翼北端四层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L4_bay1_vertical_0	V177_dorm_aluminium	12	只替四层原平窗原面；原墙、其它洞和五层不遮罩
+仅隐藏实名原件	F2东翼北端四层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L4_bay1_horizontal_2	V177_dorm_aluminium	12	只替四层原平窗原面；原墙、其它洞和五层不遮罩
+仅隐藏实名原件	F2东翼北端四层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L4_bay1_horizontal_1	V177_dorm_aluminium	12	只替四层原平窗原面；原墙、其它洞和五层不遮罩
+仅隐藏实名原件	F2东翼北端四层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L4_bay1_horizontal_0	V177_dorm_aluminium	12	只替四层原平窗原面；原墙、其它洞和五层不遮罩
+仅隐藏实名原件	F2东翼北端四层宽凹口_遮罩.tsv	F2_rear_terminal_side7_L4_bay1_glass	V177_dorm_glass	12	只替四层原平窗原面；原墙、其它洞和五层不遮罩

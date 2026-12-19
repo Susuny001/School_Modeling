@@ -1,0 +1,16 @@
+步骤	原位文件	集合或旧件原名	网格数或原材质
+追加集合	N2宿舍纵向入口门廊_原位.blend	安装 · N2宿舍纵向入口门廊	11
+隐藏原件	N2宿舍纵向入口门廊_原位.blend	N2_entry_rounded_canopy	DormDetail_gray_render
+隐藏原件	N2宿舍纵向入口门廊_原位.blend	N2_entry_approach	north_red_paver_base
+隐藏原件	N2宿舍纵向入口门廊_原位.blend	N2_source_entrance_step1	DormDetail_entry_stone
+隐藏原件	N2宿舍纵向入口门廊_原位.blend	N2_source_entrance_step2	DormDetail_entry_stone
+隐藏原件	N2宿舍纵向入口门廊_原位.blend	N2_source_entrance_step3	DormDetail_entry_stone
+隐藏原件	N2宿舍纵向入口门廊_原位.blend	N2_source_entrance_step4	DormDetail_entry_stone
+隐藏原件	N2宿舍纵向入口门廊_原位.blend	N2_source_entrance_step5	DormDetail_entry_stone
+追加集合	S1北立面连续铺地_原位.blend	安装 · S1北立面连续砖铺台	1397
+追加集合	S1北铺带东接_原位.blend	安装 · S1北立面铺带东端接路	727
+追加集合	S1教学楼北面柱脚围槽_原位.blend	安装 · S1教学楼北面五处柱脚围槽	10
+追加集合	校门临街铺面_原位.blend	安装 · 校门临街铺面	200
+隐藏原件	校门临街铺面_原位.blend	GroundSurface_000134__8d5515f8	plaza_light
+追加集合	科学楼西翼连续凸檐_原位.blend	安装 · 科学楼西翼顶窗下连续凸檐	9
+追加集合	行政楼背弧便道_原位.blend	安装 · 行政楼背弧水泥路	54

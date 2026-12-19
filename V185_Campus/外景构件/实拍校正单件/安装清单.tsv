@@ -12,3 +12,21 @@
 追加集合	化学实验楼北侧白色返墙_原位.blend	安装 · 化学实验楼北侧白色返墙	2
 追加集合	行政楼三角玻璃山墙补杆_原位.blend	安装 · 行政楼三角玻璃山墙补杆	16
 追加集合	西入口白房南翼墙_原位.blend	安装 · 西入口白房南翼墙	4
+追加集合	F1宿舍北端露天退台_原位.blend	安装 · F1宿舍北端露天退台	1
+隐藏原件	F1宿舍北端露天退台_原位.blend	F1_source_raised_terminal_waterproofing	V177_dorm_roof
+隐藏原件	F1宿舍北端露天退台_原位.blend	F1_source_raised_terminal_ceiling	V177_dorm_plaster
+隐藏原件	F1宿舍北端露天退台_原位.blend	F1_source_raised_terminal_parapet	V177_dorm_gray_coat
+追加集合	S2北廊东起半开卷帘_原位.blend	安装 · S2北廊东起首层半开卷帘	25
+隐藏原件	S2北廊东起半开卷帘_原位.blend	Wall_000005__0a16b94d	WEST_S2__white
+隐藏原件	S2北廊东起半开卷帘_原位.blend	Door_000007__e50921e2	WEST_S2__window / WEST_S2__stone / WEST_S2__door_blue / WEST_S2__door_panel / WEST_S2__metal
+追加集合	S2北廊跨廊金属框_原位.blend	安装 · S2北廊跨廊金属框	9
+追加集合	科学楼北面中央双高窗及竖栏_原位.blend	安装 · 科学楼北面中央双高窗及竖栏	96
+隐藏原件	科学楼北面中央双高窗及竖栏_原位.blend	NorthWindowWall__275bbe92	white
+隐藏原件	科学楼北面中央双高窗及竖栏_原位.blend	Window_000238__e565a2d7	SCIENCE174__physical_glass_55ba4d03201c
+隐藏原件	科学楼北面中央双高窗及竖栏_原位.blend	Window_000239__f23acdf1	SCIENCE174__physical_glass_305fc9913bdb
+追加集合	科学楼北面四组普通窗框_原位.blend	安装 · 科学楼北面中层四组普通窗框	36
+追加集合	科学楼南缘树篱步道_原位.blend	安装 · 科学楼正广场南侧树篱步道	1
+追加集合	行政楼玻璃山墙后坡顶_原位.blend	安装 · 行政楼玻璃山墙后坡顶	48
+追加集合	西入口横路西端门坪接角_原位.blend	安装 · 西入口横路西端门坪接角	3
+追加集合	西南园径东出口接S1砖坪_原位.blend	安装 · 西南园径东出口接 S1 砖坪	1
+追加集合	足球场西弯内硬地_原位.blend	安装 · 足球场西弯内硬地与草岛	4

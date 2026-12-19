@@ -1,0 +1,3 @@
+原对象	原三角面	原材质	规则
+ExistingParapet__1c60bc0e	36	SCIENCE_EXTENSION__offwhite	仅随余件替换，不隐整材质
+Wall_000219__4a9405a7	23	white	只改该对象原面索引0,1，另外21逐顶点重放

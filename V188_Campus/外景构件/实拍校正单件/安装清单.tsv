@@ -11,3 +11,24 @@
 追加集合	科学楼门廊东侧贴墙壁柱_原位.blend	安装 · 科学楼门廊东侧贴墙壁柱	2
 追加集合	行政楼前门廊右端实返墙_原位.blend	安装 · 行政楼前门廊右端灰实返墙	11
 追加集合	红顶附房南门窄坡_原位.blend	安装 · 红顶附房南门窄坡	1
+追加集合	足球场两端主球门端线归位_原位.blend	安装 · 足球场两端主球门端线归位	20
+隐藏原件	足球场两端主球门端线归位_原位.blend	GroundSurface_000714__4deb1763	court_line
+隐藏原件	足球场两端主球门端线归位_原位.blend	GroundSurface_000715__b2d0ebfd	court_line
+隐藏原件	足球场两端主球门端线归位_原位.blend	GroundSurface_000716__0ab296ad	court_line
+隐藏原件	足球场两端主球门端线归位_原位.blend	GroundSurface_000721__2883d2d5	court_line
+隐藏原件	足球场两端主球门端线归位_原位.blend	GroundSurface_000722__49828f00	court_line
+隐藏原件	足球场两端主球门端线归位_原位.blend	GroundSurface_000723__266a529b	court_line
+追加集合	科学楼正面山墙双坡玻璃顶_原位.blend	安装 · 科学楼正面山墙双坡玻璃顶	54
+隐藏原件	科学楼正面山墙双坡玻璃顶_原位.blend	ContinuousWaterproofRoof__3208996f	roof
+追加集合	食堂东北塔四层盲白墙_原位.blend	安装 · 食堂东北塔四层盲白墙	1
+隐藏原件	食堂东北塔四层盲白墙_原位.blend	OuterWhiteWindowWall__40ff47f6	HALL130__wall
+隐藏原件	食堂东北塔四层盲白墙_原位.blend	OuterWindow_1__48d8a605	HALL130__clear_glass|HALL130__frame
+隐藏原件	食堂东北塔四层盲白墙_原位.blend	OuterWindow_2__ba5deb99	HALL130__clear_glass|HALL130__frame
+追加集合	红顶附房东步道南接角_原位.blend	安装 · 红顶附房东步道南接角	2
+追加集合	食堂西南塔门式白梁_原位.blend	安装 · 食堂西南塔门式白梁	1
+追加集合	N1宿舍东南纵向五级石阶_原位.blend	安装 · N1宿舍东南纵向五级石阶	7
+隐藏原件	N1宿舍东南纵向五级石阶_原位.blend	N1_source_entrance_step1	DormDetail_entry_stone
+隐藏原件	N1宿舍东南纵向五级石阶_原位.blend	N1_source_entrance_step2	DormDetail_entry_stone
+隐藏原件	N1宿舍东南纵向五级石阶_原位.blend	N1_source_entrance_step3	DormDetail_entry_stone
+隐藏原件	N1宿舍东南纵向五级石阶_原位.blend	N1_source_entrance_step4	DormDetail_entry_stone
+隐藏原件	N1宿舍东南纵向五级石阶_原位.blend	N1_source_entrance_step5	DormDetail_entry_stone

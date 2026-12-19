@@ -1,6 +1,7 @@
 """Blender 5: apply the exterior roof collections to a NEW copy of V180."""
 from pathlib import Path
 import hashlib
+from runpy import run_path
 import os
 import shutil
 import sys
@@ -61,6 +62,10 @@ def add_exteriors(scene):
         # Only the superseded exterior skin is hidden. It remains editable in the copy.
         obj.hide_viewport = True
         obj.hide_render = True
+    dormant_coat = bpy.data.materials.get("V177_dorm_gray_coat")
+    if dormant_coat is not None:
+        path = Path(__file__).resolve().parents[2] / "Scripts/python/panel_finish.py"
+        run_path(str(path))["add_panel_finish"](dormant_coat)
     scene[VERSION_MARK] = True
 
 

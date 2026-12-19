@@ -18,6 +18,8 @@
 
 将 htdocs 的当前外景改动一并内嵌为可双击的单文件：`python viewer/embed_model.py --from-deployment 部署包/htdocs 新预览.html`。可用 `--exterior 本地对照.html` 保留外景链接。原部署入口和模型文件不变，输出须是新文件。
 
+Blender 的 `python/panel_finish.py` 提供 `add_panel_finish(材质, width, height, seam)`，为现有 Principled 饰面添加窄分缝。不改网格、底色或现有凹凸输入；重复调用不叠加。
+
 ## 接续主线
 
 ### 新增共用工具

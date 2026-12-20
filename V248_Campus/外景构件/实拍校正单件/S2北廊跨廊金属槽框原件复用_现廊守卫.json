@@ -1,0 +1,78 @@
+{
+  "legacyArchiveGit": "4f2cd672f79a761133a2b351127dd006acb57cb8",
+  "legacyVerticesAndTopologyIdentical": true,
+  "needsFourthBeam": true,
+  "emptyThroughRays": 3174,
+  "topSlotRays": 92,
+  "sideSlotRays": 174,
+  "contacts": {
+    "WEST_S2__white": [
+      44,
+      45,
+      46,
+      122,
+      123,
+      927,
+      1193
+    ]
+  },
+  "beamContacts": {
+    "S2跨廊框 · 柱侧竖槽背板": 8,
+    "S2跨廊框 · 教室墙侧竖槽背板": 8,
+    "S2跨廊框 · 顶横槽背板": 10
+  },
+  "signedMetalColor": [
+    0.43965718150138855,
+    0.46207699179649353,
+    0.43415364623069763,
+    1
+  ],
+  "innerContrastColor": [
+    0.2659216823597108,
+    0.2781657512804762,
+    0.25286726706985074,
+    1
+  ],
+  "prerequisiteV248BeamFileGit": "570713d03b29508425e8f674f124b014af734cbd",
+  "guards": [
+    {
+      "mesh": 54,
+      "name": "WEST_S2__white",
+      "posSize": 8310,
+      "indexSize": 16020,
+      "ph": 2163315005,
+      "ih": 2916751065
+    },
+    {
+      "mesh": 55,
+      "name": "WEST_S2__metal",
+      "posSize": 11268,
+      "indexSize": 18996,
+      "ph": 1398216334,
+      "ih": 2668555317
+    }
+  ],
+  "survivingContacts": {
+    "WEST_S2__white": [
+      44,
+      45,
+      46,
+      122,
+      123,
+      927,
+      1193
+    ]
+  },
+  "baseGLB": "5af8573876b8ffa314e52f26a6f59d7c95bb8b05ae3e1b1a66c088d3b8c32f1d",
+  "officialBlob": "c2ac1f4af4261782686bc309de53f903829925b2",
+  "deletion": 0,
+  "coinstalledP74P76": {
+    "oldViewportAgainstSamePlaneDistinctRays": 559,
+    "P74ReplayedSupportX": 0.7305899,
+    "staysOutsideNewOpening": true,
+    "P74FixedSupportOnly": true,
+    "P74MovingComponentIntersections": 0,
+    "P76Intersections": 0,
+    "neighborClosedPartCount": 31
+  }
+}

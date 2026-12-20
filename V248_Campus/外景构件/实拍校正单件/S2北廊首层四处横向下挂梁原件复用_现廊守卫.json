@@ -1,0 +1,135 @@
+{
+  "originalV185GitBlob": "9179b519d6bb771229c093c1e7a56b698cf50f3f",
+  "legacyVerticesAndTopologyIdentical": true,
+  "noOldFaceMask": true,
+  "oldFlatCeilingNewBeams": 3468,
+  "adjacentNoChange": 1152,
+  "sameSurfacePrincipled": {
+    "base": [
+      0.6514056324958801,
+      0.6583748459815979,
+      0.5906188488006592,
+      1.0
+    ],
+    "alpha": 1.0,
+    "roughness": 0.7400000095367432,
+    "originalMaterial": "WEST_S2__offwhite"
+  },
+  "contactRows": {
+    "WEST_S2__offwhite": [
+      15,
+      16,
+      351,
+      352,
+      357,
+      359
+    ],
+    "WEST_S2__white": [
+      109,
+      120,
+      121,
+      122,
+      123,
+      130,
+      132,
+      134,
+      158,
+      204,
+      205,
+      891,
+      903,
+      915,
+      927,
+      1168,
+      1169,
+      1170,
+      1174,
+      1180,
+      1181,
+      1182,
+      1186,
+      1192,
+      1193,
+      1194,
+      1198
+    ],
+    "WEST_S2__brick3": [
+      534,
+      564,
+      565
+    ]
+  },
+  "guards": [
+    {
+      "mesh": 49,
+      "name": "WEST_S2__offwhite",
+      "posSize": 16509,
+      "indexSize": 25608,
+      "ph": 2451881333,
+      "ih": 1034741687
+    },
+    {
+      "mesh": 54,
+      "name": "WEST_S2__white",
+      "posSize": 8310,
+      "indexSize": 16020,
+      "ph": 2163315005,
+      "ih": 2916751065
+    },
+    {
+      "mesh": 56,
+      "name": "WEST_S2__brick3",
+      "posSize": 1176,
+      "indexSize": 1860,
+      "ph": 2817586825,
+      "ih": 2251296586
+    }
+  ],
+  "survivingContacts": {
+    "WEST_S2__offwhite": [
+      15,
+      16,
+      351,
+      352,
+      357,
+      359
+    ],
+    "WEST_S2__white": [
+      109,
+      120,
+      121,
+      122,
+      123,
+      130,
+      132,
+      134,
+      158,
+      204,
+      205,
+      891,
+      903,
+      915,
+      927,
+      1168,
+      1169,
+      1170,
+      1174,
+      1180,
+      1181,
+      1182,
+      1186,
+      1192,
+      1193,
+      1194,
+      1198
+    ],
+    "WEST_S2__brick3": [
+      534,
+      564,
+      565
+    ]
+  },
+  "baseGLB": "5af8573876b8ffa314e52f26a6f59d7c95bb8b05ae3e1b1a66c088d3b8c32f1d",
+  "officialBlob": "c2ac1f4af4261782686bc309de53f903829925b2",
+  "deletion": 0
+}

@@ -1,0 +1,158 @@
+{
+  "name": "S1东院中轴三处分色浅铺",
+  "proof": [
+    {
+      "center": [
+        -13.07,
+        -62.557
+      ],
+      "name": "北方铺",
+      "parts": [
+        {
+          "center": [
+            -13.07,
+            -62.557
+          ],
+          "span": [
+            1.13,
+            1.12
+          ],
+          "supportFaces": [
+            11
+          ],
+          "unchangedJointTopRows": [
+            427
+          ]
+        }
+      ],
+      "supportedSamples": 1225,
+      "unchangedGroutSamples": 20,
+      "heightAbovePath": 0.0011
+    },
+    {
+      "center": [
+        -12.974,
+        -66.814
+      ],
+      "name": "中四瓣浅拼",
+      "parts": [
+        {
+          "center": [
+            -12.974,
+            -66.369
+          ],
+          "span": [
+            0.349,
+            0.328
+          ],
+          "supportFaces": [
+            11
+          ],
+          "unchangedJointTopRows": [
+            427,
+            428
+          ]
+        },
+        {
+          "center": [
+            -12.5,
+            -66.814
+          ],
+          "span": [
+            0.364,
+            0.343
+          ],
+          "supportFaces": [
+            11
+          ],
+          "unchangedJointTopRows": []
+        },
+        {
+          "center": [
+            -12.974,
+            -67.238
+          ],
+          "span": [
+            0.35,
+            0.357
+          ],
+          "supportFaces": [
+            11
+          ],
+          "unchangedJointTopRows": [
+            427,
+            428
+          ]
+        },
+        {
+          "center": [
+            -13.413,
+            -66.814
+          ],
+          "span": [
+            0.335,
+            0.356
+          ],
+          "supportFaces": [
+            11
+          ],
+          "unchangedJointTopRows": []
+        }
+      ],
+      "supportedSamples": 4900,
+      "unchangedGroutSamples": 104,
+      "heightAbovePath": 0.0011
+    },
+    {
+      "center": [
+        -12.916,
+        -71.296
+      ],
+      "name": "南方铺",
+      "parts": [
+        {
+          "center": [
+            -12.916,
+            -71.296
+          ],
+          "span": [
+            1.18,
+            1.12
+          ],
+          "supportFaces": [
+            11
+          ],
+          "unchangedJointTopRows": []
+        }
+      ],
+      "supportedSamples": 1225,
+      "unchangedGroutSamples": 0,
+      "heightAbovePath": 0.0011
+    }
+  ],
+  "aboveSurface": 7350,
+  "unchangedGroutSamples": 124,
+  "neighborUnchanged": 210,
+  "noOldMask": true,
+  "guards": [
+    {
+      "mesh": 206,
+      "name": "path",
+      "posSize": 42,
+      "indexSize": 72,
+      "ph": 424215606,
+      "ih": 1481896106
+    },
+    {
+      "mesh": 27,
+      "name": "court_joint",
+      "posSize": 3672,
+      "indexSize": 5748,
+      "ph": 1551784316,
+      "ih": 1004910340
+    }
+  ],
+  "baseGLB": "5af8573876b8ffa314e52f26a6f59d7c95bb8b05ae3e1b1a66c088d3b8c32f1d",
+  "officialBlob": "14b0a69ea11d6062b1f7f2cfc6f829d3a77e7032",
+  "deletion": 0
+}

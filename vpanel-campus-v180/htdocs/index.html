@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-campus-release="259">
+<html lang="zh-CN" data-campus-release="260">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Campus V259 · 第一人称自由移动</title>
+<title>Campus V260 · 第一人称自由移动</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fb5c1;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;outline:none}.hud{position:fixed;left:14px;top:14px;z-index:5;background:rgba(16,20,23,.86);color:#f7f7f7;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.26);min-width:310px;font-size:13px;line-height:1.5;backdrop-filter:blur(4px)}.title{font-size:15px;font-weight:750;margin-bottom:2px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{opacity:.78}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.22);background:#252c31;color:white;border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:#333d44}.settings{position:fixed;right:14px;top:14px;z-index:8;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:rgba(18,22,26,.95);color:#fff;padding:14px;border:1px solid rgba(255,255,255,.19);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.settings[hidden]{display:none}.settings h2{font-size:17px;margin:0 0 8px}.settingline{display:grid;grid-template-columns:80px 1fr 58px;gap:9px;align-items:center;margin:8px 0}.bindgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.bind{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#20272c;border-radius:8px;padding:6px 8px}.bind button{min-width:82px}.overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.16);color:#fff;text-align:center}.overlay[hidden]{display:none}.enter{background:rgba(14,18,21,.88);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 22px;box-shadow:0 10px 32px rgba(0,0,0,.35);max-width:430px}.enter strong{display:block;font-size:21px;margin-bottom:7px}.enter small{display:block;opacity:.82;line-height:1.55}.reticle{position:fixed;z-index:4;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.reticle:before,.reticle:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.reticle:before{left:8px;top:2px;width:2px;height:14px}.reticle:after{left:2px;top:8px;width:14px;height:2px}.error{color:#ffb7b7}.ok{color:#c7f3c4}
 </style>
@@ -85,7 +85,7 @@ body.touch-device .reticle{display:none!important}
 <div class="reticle" id="reticle"></div>
 <div class="hud" id="hud">
   <div class="hudHead">
-    <div class="title">Campus V259 · 第一人称自由移动</div>
+    <div class="title">Campus V260 · 第一人称自由移动</div>
     <button id="hudToggle" type="button" aria-expanded="true">信息 ▾</button>
   </div>
   <div class="hudContent" id="hudContent">
@@ -1516,6 +1516,58 @@ if(json.asset?.extras?.native_scene_version===180){
     canvas.dataset.hexSouthwestLatticeFinish='ready';canvas.dataset.hexSouthwestLatticeOldFaces=String(row.length);
     canvas.dataset.hexSouthwestLatticeTriangles=String(F.length/3);
    }catch(e){for(const b of allocated)gl.deleteBuffer(b);console.warn('保留六角亭西南斜面旧格：'+e.message);}
+  }
+
+  // Two observed paint strokes on the existing blue 04 board; 05 and its colored trim remain untouched.
+  {
+   const buffers=[];
+   try{
+    const d={"batches":[{"base":{"j":3,"n":288,"ni":432,"p":4213355733,"i":891407781,"old":[59,81,102]},"all":[108,109,110,111,112,113,114,115,116,117,118,119],"front":[118,119]},{"base":{"j":4,"n":576,"ni":864,"p":587354689,"i":230406981,"old":[85,114,104]},"all":[252,253,254,255,256,257,258,259,260,261,262,263],"front":[262,263]},{"base":{"j":5,"n":432,"ni":648,"p":327032981,"i":712079413,"old":[183,161,122]},"all":[180,181,182,183,184,185,186,187,188,189,190,191],"front":[190,191]}],"cut":[180,181,182,183,184,185,186,187,188,189,190,191],"supports":[118,119],"keepSouth":{"3":[130,131],"4":[274,275],"5":[202,203]},"colors":[[0.623,0.603,0.549,1.0],[0.581,0.563,0.518,1.0]],"draw":[{"n":98,"ni":288,"off":0,"face":1176,"i":0,"center":[-79.87436142140339,-82.46040454777678,4.5067731094137065]},{"n":98,"ni":288,"off":1752,"face":2928,"i":1,"center":[-79.87361141985477,-82.4617035849883,4.520757994099652]}],"byteCount":3504,"fnv":1022599370,"payload":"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","bbox":[[-80.00427237077561,-82.68567449649588,4.471607443429813],[-79.74430139779547,-82.2353928024971,4.576533602082411]],"geometry":{"d":0.078857689694347,"n":[-0.866024807708373,-0.5000010324326097],"t":[0.5000010324326097,-0.866024807708373],"anchor":[-80.03731918334961,-82.02043914794922]}},g=d.geometry;
+    const eq=(a,b)=>a?.length===b.length&&b.every((v,k)=>a[k]===v);
+    const range=(x,l,h)=>Number.isFinite(x)&&x>=l&&x<=h;
+    for(const k of ['hexSouthwestLatticeFinish','hexSouthernLatticeFinish','gardenHexUpperCornerTimbersFinish',
+                    'gardenHexSouthOchreBeadsFinish','gardenHexSouthPaintFinish'])
+     if(canvas.dataset[k]!=='ready')throw Error('已修木格、角托或相邻正南饰面未就绪');
+    if(!eq(d.batches.map(q=>q.base.j),[3,4,5])||!eq(d.cut,[180,181,182,183,184,185,186,187,188,189,190,191])||!eq(d.supports,[118,119])||
+       !eq(d.keepSouth['3'],[130,131])||!eq(d.keepSouth['4'],[274,275])||!eq(d.keepSouth['5'],[202,203]))
+     throw Error('旧蓝板、直填线或相邻原板选面不符');
+    const mesh={};
+    for(const q of d.batches){
+     const j=q.base.j,I=pavilionOriginBatch(q.base),src=prepared[j],rows={"3":[108,109,110,111,112,113,114,115,116,117,118,119],"4":[252,253,254,255,256,257,258,259,260,261,262,263],"5":[180,181,182,183,184,185,186,187,188,189,190,191]}[''+j];
+     if(!src||src.count!==I.length||src.transparent||!eq(q.all,rows)||rows.length!==12||
+        !eq(q.front,rows.slice(-2))||q.all.some(i=>d.keepSouth[j].includes(i)))throw Error('04 原四周或正南既有分组有变化');
+     mesh[j]={I,src};
+    }
+    if(!eq(d.batches[0].front,d.supports)||!eq(d.batches[2].all,d.cut)||!eq(g.anchor,[-80.03731918334961,-82.02043914794922])||!eq(g.t,[0.5000010324326097,-0.866024807708373])||!eq(g.n,[-0.866024807708373,-0.5000010324326097])||g.d!==0.078857689694347||
+       !eq(d.bbox[0],[-80.00427237077561,-82.68567449649588,4.471607443429813])||!eq(d.bbox[1],[-79.74430139779547,-82.2353928024971,4.576533602082411])||d.colors.length!==2||d.colors.some((a,i)=>!eq(a,[[0.623,0.603,0.549,1.0],[0.581,0.563,0.518,1.0]][i])))
+     throw Error('两道彩绘不得偏离原蓝板或采用未经验证的配色');
+    const old=mesh[5],cut=Uint16Array.from(d.cut),[rest]=pavilionPartIndices(old.I,[cut]);
+    if(rest.length!==old.I.length-36)throw Error('不能只隐藏 04 原直色带');
+    const raw=await unpack(d.payload);
+    if(d.byteCount!==3504||raw.byteLength!==d.byteCount||fingerprint(new Uint8Array(raw))!==d.fnv||d.draw.length!==2)
+     throw Error('两道浅弧资源不符');
+    const put=(p,t)=>{const b=makeBuf(p,t);if(!b)throw Error('彩绘缓冲缺失');buffers.push(b);return b;};
+    let end=0;
+    const paint=d.draw.map((piece,i)=>{
+     const b=piece.off,k=piece.face,n=piece.n,c=piece.ni;
+     if(b!==end||k!==b+n*12||n!==98||c!==288||piece.i!==i||k+c*2>raw.byteLength||!piece.center.every(Number.isFinite))
+      throw Error('不允许变更两个薄彩绘批次');
+     const X=new Float32Array(raw,b,n*3),I=new Uint16Array(raw,k,c);end=k+2*c;
+     for(let j=0;j<X.length;j+=3){
+      const x=X[j],y=X[j+1],z=X[j+2],sx=x-g.anchor[0],sy=y-g.anchor[1],u=sx*g.t[0]+sy*g.t[1];
+      if(!range(u,.199,.724)||!range(z,4.470,4.579)||Math.abs(sx*g.n[0]+sy*g.n[1]-g.d)>.000013||
+         ![x,y,z].every((v,k)=>range(v,d.bbox[0][k]-.00002,d.bbox[1][k]+.00002)))throw Error('彩绘越出 04 蓝枋原位');
+     }
+     if(I.some(v=>v>=n))throw Error('彩绘索引错误');
+     return {pb:put(X,gl.ARRAY_BUFFER),ib:put(I,gl.ELEMENT_ARRAY_BUFFER),nb:null,itype:gl.UNSIGNED_SHORT,count:I.length,
+       col:d.colors[i],roughness:.88,metallic:0,transparent:false,center:piece.center,v244AppearanceFilm:true};
+    });
+    const remainder=pavilionElementDraw(old.src,rest,buffers);
+    if(end!==raw.byteLength||!remainder.ib||gl.getError()!==gl.NO_ERROR)throw Error('新浅弧和旧面余部未完全准备');
+    prepared[5]=remainder;prepared.push(...paint);gl.deleteBuffer(old.src.ib);
+    canvas.dataset.gardenHexSouthwestBluePaintFinish='ready';canvas.dataset.gardenHexSouthwestBluePaintParts='2';
+    canvas.dataset.gardenHexSouthwestOldStripFaces=String(d.cut.length);
+   }catch(e){for(const q of buffers)gl.deleteBuffer(q);console.warn('保留六角亭西南蓝枋原外观：'+e.message);}
   }
   for(const [k,v] of kept)gardenIndex.set(k,v);
   draws.push(...prepared);triCount+=prepared.reduce((a,b)=>a+b.count/3,0);

@@ -1,0 +1,279 @@
+{
+  "name": "S2北廊首层尽端实墙与暗门",
+  "verifiedFirstEndHits": 7830,
+  "existingPreviousScopedHits": 0,
+  "newTrueWhiteEndWallHits": 5942,
+  "lowerDoorPlusFrameHits": 1588,
+  "upperGrayPanelHits": 300,
+  "lateralNoChangeRays": 840,
+  "oldSupportFaceRows": [
+    [
+      "TEACHING_SKETCH135_WRAPS__offwhite",
+      0
+    ]
+  ],
+  "threeFacedOpeningBoundXZ": [
+    [
+      -0.65,
+      0.35
+    ],
+    [
+      -0.045,
+      2.256
+    ]
+  ],
+  "worldBBox": [
+    [
+      -0.919409,
+      -90.7345,
+      0.35
+    ],
+    [
+      0.7204,
+      -90.633,
+      3.28
+    ]
+  ],
+  "maskCount": 0,
+  "modeledUnseenInterior": false,
+  "formalContactRows": {
+    "S2北廊尽端 · 外白返（园侧）": {
+      "WEST_S2__offwhite": [
+        8
+      ],
+      "TEACHING_SKETCH135_WRAPS__offwhite": [
+        82
+      ]
+    },
+    "S2北廊尽端 · 外白返（教室侧）": {
+      "WEST_S2__offwhite": [
+        8
+      ],
+      "TEACHING_SKETCH135_WRAPS__offwhite": [
+        82
+      ]
+    },
+    "S2北廊尽端 · 门上实体白墙": {
+      "WEST_S2__offwhite": [
+        15
+      ]
+    },
+    "S2北廊尽端 · 暗门外框园侧": {
+      "TEACHING_SKETCH135_WRAPS__offwhite": [
+        82
+      ]
+    },
+    "S2北廊尽端 · 暗门外框教室侧": {
+      "TEACHING_SKETCH135_WRAPS__offwhite": [
+        82
+      ]
+    },
+    "S2北廊尽端 · 原地面处暗门脚": {
+      "TEACHING_SKETCH135_WRAPS__offwhite": [
+        82
+      ]
+    }
+  },
+  "photoRectification": {
+    "18.14": {
+      "outer": [
+        [
+          310,
+          218
+        ],
+        [
+          581,
+          232
+        ],
+        [
+          293,
+          615
+        ],
+        [
+          566,
+          615
+        ]
+      ],
+      "door": [
+        [
+          433,
+          357
+        ],
+        [
+          531,
+          362
+        ],
+        [
+          423,
+          613
+        ],
+        [
+          523,
+          614
+        ]
+      ],
+      "transomBottom": [
+        [
+          432,
+          410
+        ],
+        [
+          529,
+          410
+        ]
+      ],
+      "doorWorldXZ": [
+        [
+          -0.03666206821799278,
+          2.2896485328674316
+        ],
+        [
+          -0.6387543678283691,
+          2.2770068645477295
+        ],
+        [
+          -0.03978932648897171,
+          0.36498549580574036
+        ],
+        [
+          -0.6512728333473206,
+          0.35759297013282776
+        ]
+      ],
+      "transomBottomWorldXZ": [
+        [
+          -0.04378480091691017,
+          1.8903367519378662
+        ],
+        [
+          -0.6381886601448059,
+          1.910382866859436
+        ]
+      ]
+    },
+    "18.46": {
+      "outer": [
+        [
+          304,
+          107
+        ],
+        [
+          623,
+          143
+        ],
+        [
+          242,
+          610
+        ],
+        [
+          564,
+          610
+        ]
+      ],
+      "door": [
+        [
+          432,
+          301
+        ],
+        [
+          546,
+          308
+        ],
+        [
+          407,
+          592
+        ],
+        [
+          521,
+          599
+        ]
+      ],
+      "transomBottom": [
+        [
+          430,
+          358
+        ],
+        [
+          543,
+          365
+        ]
+      ],
+      "doorWorldXZ": [
+        [
+          -0.015246588736772537,
+          2.2221710681915283
+        ],
+        [
+          -0.6145458817481995,
+          2.2291626930236816
+        ],
+        [
+          -0.07290774583816528,
+          0.45964518189430237
+        ],
+        [
+          -0.6770839095115662,
+          0.41882452368736267
+        ]
+      ],
+      "transomBottomWorldXZ": [
+        [
+          -0.041241057217121124,
+          1.8794336318969727
+        ],
+        [
+          -0.6369251012802124,
+          1.8768086433410645
+        ]
+      ]
+    }
+  },
+  "guards": [
+    {
+      "mesh": 49,
+      "name": "WEST_S2__offwhite",
+      "posSize": 16509,
+      "indexSize": 25608,
+      "ph": 2451881333,
+      "ih": 1034741687
+    },
+    {
+      "mesh": 54,
+      "name": "WEST_S2__white",
+      "posSize": 8310,
+      "indexSize": 16020,
+      "ph": 2163315005,
+      "ih": 2916751065
+    },
+    {
+      "mesh": 185,
+      "name": "TEACHING_SKETCH135_WRAPS__offwhite",
+      "posSize": 432,
+      "indexSize": 720,
+      "ph": 959131917,
+      "ih": 3532796549
+    },
+    {
+      "mesh": 186,
+      "name": "TEACHING_SKETCH135_WRAPS__white",
+      "posSize": 624,
+      "indexSize": 960,
+      "ph": 563789285,
+      "ih": 581343397
+    }
+  ],
+  "survivingContacts": {
+    "WEST_S2__offwhite": [
+      8,
+      15
+    ],
+    "TEACHING_SKETCH135_WRAPS__offwhite": [
+      82
+    ]
+  },
+  "baseGLB": "5af8573876b8ffa314e52f26a6f59d7c95bb8b05ae3e1b1a66c088d3b8c32f1d",
+  "officialBlob": "c2ac1f4af4261782686bc309de53f903829925b2",
+  "deletion": 0,
+  "previous_same_raw_v247": "14b0a69ea11d6062b1f7f2cfc6f829d3a77e7032",
+  "officialHtmlSha256": "8c43226cc323330fef8b62f44331b4af8b5ba5e30f9fe04daef241763ae3aa52"
+}

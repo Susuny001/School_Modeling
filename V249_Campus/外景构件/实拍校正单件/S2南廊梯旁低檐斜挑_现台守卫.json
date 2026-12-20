@@ -1,0 +1,43 @@
+{
+  "version": "V249",
+  "sha256": "b1b92796a64392782a8b84c38d6c332ca665f47e0ce09cb76923373191280702",
+  "asset_sha256": "739a7f402111bdbc5b4b2b97f14dbd2c172caea7510c7a4223ca198db3201fbe",
+  "geometry": {
+    "S2南首层_白色固定斜挑板": {
+      "geom_sha256": "dd8112d398c0f84f7702c97762e672a01399de097b858aa21366f75875510e59",
+      "tris": 144
+    },
+    "S2南首层_同片挑板前折边": {
+      "geom_sha256": "b08e2c2421163d0bdadd00857680e99cb985061a06aa4ca79b9ac527a4dab6b3",
+      "tris": 12
+    }
+  },
+  "old_contact_only": {
+    "WEST_S2__white": [
+      1710,
+      1711,
+      1712,
+      4016,
+      4019,
+      4025,
+      4026,
+      4051
+    ]
+  },
+  "rays": {
+    "overhead": 1070,
+    "ground": 1070,
+    "end": 42
+  },
+  "mask": {},
+  "drain_pass_through": {
+    "center": [
+      8.630126953,
+      -59.941761017
+    ],
+    "cutter_radius_m": 0.0136,
+    "existing_radius_m": 0.012,
+    "retained_rows": "WEST_S2__offwhite 7933–7962 unaffected"
+  },
+  "official_html_git_blob": "4c3b4bb881c3960f1312242d43664c1a3401a213"
+}

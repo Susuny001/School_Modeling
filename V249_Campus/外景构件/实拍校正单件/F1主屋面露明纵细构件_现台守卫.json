@@ -1,0 +1,33 @@
+{
+  "version": "V249",
+  "sha256": "b1b92796a64392782a8b84c38d6c332ca665f47e0ce09cb76923373191280702",
+  "asset_sha256": "7457f3a0da884c4e5c49e7164b0c9330fe28b8766ced3c9f64c1969e1e84f0cf",
+  "near": [
+    "V177_dorm_gray_coat",
+    "V177_dorm_roof_joints",
+    "V177_dorm_plaster",
+    "V177_dorm_roof",
+    "dormF1RoofFoldFinish#0"
+  ],
+  "exact_archive": true,
+  "closed_meshes": 6,
+  "rays": 543,
+  "roof_contacts": {
+    "F1主屋面 · 露明单条浅灰细线": {},
+    "中腰横托脚座 01": {
+      "V177_dorm_roof": [
+        0
+      ]
+    },
+    "中腰横托折脚 01": {},
+    "中腰横托脚座 02": {
+      "V177_dorm_roof": [
+        0
+      ]
+    },
+    "中腰横托折脚 02": {},
+    "中腰可见横托": {}
+  },
+  "mask": {},
+  "official_html_git_blob": "4c3b4bb881c3960f1312242d43664c1a3401a213"
+}

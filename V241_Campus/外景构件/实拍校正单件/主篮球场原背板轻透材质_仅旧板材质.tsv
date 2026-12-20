@@ -1,0 +1,9 @@
+编号	原对象	glTF_mesh	primitive	position_accessor	indices_accessor	old_material	first_triangle	last_triangle	triangle_count	new_alpha
+01	Window_000270__2559d34f	86	0	172	173	glass	0	11	12	0.135
+02	Window_000271__de697eb7	86	0	172	173	glass	12	23	12	0.135
+03	Window_000272__b7131fce	86	0	172	173	glass	24	35	12	0.135
+04	Window_000273__f9018f83	86	0	172	173	glass	36	47	12	0.135
+05	Window_000274__b0e1eb04	86	0	172	173	glass	48	59	12	0.135
+06	Window_000275__07bb1b88	86	0	172	173	glass	60	71	12	0.135
+07	Window_000276__df88449d	86	0	172	173	glass	72	83	12	0.135
+08	Window_000277__9056f386	86	0	172	173	glass	156	167	12	0.135

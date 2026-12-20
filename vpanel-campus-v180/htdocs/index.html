@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-campus-release="238">
+<html lang="zh-CN" data-campus-release="239">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Campus V238 · 第一人称自由移动</title>
+<title>Campus V239 · 第一人称自由移动</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fb5c1;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;outline:none}.hud{position:fixed;left:14px;top:14px;z-index:5;background:rgba(16,20,23,.86);color:#f7f7f7;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.26);min-width:310px;font-size:13px;line-height:1.5;backdrop-filter:blur(4px)}.title{font-size:15px;font-weight:750;margin-bottom:2px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{opacity:.78}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.22);background:#252c31;color:white;border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:#333d44}.settings{position:fixed;right:14px;top:14px;z-index:8;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:rgba(18,22,26,.95);color:#fff;padding:14px;border:1px solid rgba(255,255,255,.19);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.settings[hidden]{display:none}.settings h2{font-size:17px;margin:0 0 8px}.settingline{display:grid;grid-template-columns:80px 1fr 58px;gap:9px;align-items:center;margin:8px 0}.bindgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.bind{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#20272c;border-radius:8px;padding:6px 8px}.bind button{min-width:82px}.overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.16);color:#fff;text-align:center}.overlay[hidden]{display:none}.enter{background:rgba(14,18,21,.88);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 22px;box-shadow:0 10px 32px rgba(0,0,0,.35);max-width:430px}.enter strong{display:block;font-size:21px;margin-bottom:7px}.enter small{display:block;opacity:.82;line-height:1.55}.reticle{position:fixed;z-index:4;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.reticle:before,.reticle:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.reticle:before{left:8px;top:2px;width:2px;height:14px}.reticle:after{left:2px;top:8px;width:14px;height:2px}.error{color:#ffb7b7}.ok{color:#c7f3c4}
 </style>
@@ -85,7 +85,7 @@ body.touch-device .reticle{display:none!important}
 <div class="reticle" id="reticle"></div>
 <div class="hud" id="hud">
   <div class="hudHead">
-    <div class="title">Campus V238 · 第一人称自由移动</div>
+    <div class="title">Campus V239 · 第一人称自由移动</div>
     <button id="hudToggle" type="button" aria-expanded="true">信息 ▾</button>
   </div>
   <div class="hudContent" id="hudContent">
@@ -368,7 +368,7 @@ function accessor(i){const a=json.accessors[i],v=json.bufferViews[a.bufferView],
 const vs=`#version 300 es
 in vec3 aP;in vec3 aN;uniform mat4 uVP;uniform mat4 uLightVP;out vec3 vP;out vec3 vN;out vec4 vLS;void main(){vP=aP;vN=aN;vLS=uLightVP*vec4(aP,1.0);gl_Position=uVP*vec4(aP,1.0);}`;
 const fs=`#version 300 es
-precision highp float;uniform float uLightingEnabled;uniform float uSmooth;in vec3 vP;in vec3 vN;in vec4 vLS;uniform vec4 uC;uniform vec3 uSun;uniform vec3 uEye;uniform float uMetallic;uniform float uRoughness;uniform float uDormPanelFinish;uniform float uWoodlandRelief;uniform float uTableConcrete;uniform float uWestPaving;uniform float uGardenCrossTone;uniform float uV219LowCover;uniform float uV220DormRoadTone;uniform float uV223DormQuadPavers;uniform float uSouthwestMosaicBase;uniform float uV227GroveLawn;uniform float uV229SouthInnerTone;uniform float uV235Yard;uniform float uV237ScienceCourt;uniform sampler2D uV227GroveTile;uniform float uDiningSouthMembrane;uniform sampler2D uSouthwestMosaicTile;uniform float uAnnexGableFacing;uniform float uOuterLimestone;uniform float uGardenRoadTone;uniform float uMainTurfBands;uniform sampler2D uShadowMap;uniform float uShadowEnabled;out vec4 o;
+precision highp float;uniform float uLightingEnabled;uniform float uSmooth;in vec3 vP;in vec3 vN;in vec4 vLS;uniform vec4 uC;uniform vec3 uSun;uniform vec3 uEye;uniform float uMetallic;uniform float uRoughness;uniform float uDormPanelFinish;uniform float uWoodlandRelief;uniform float uTableConcrete;uniform float uWestPaving;uniform float uGardenCrossTone;uniform float uV219LowCover;uniform float uV220DormRoadTone;uniform float uV223DormQuadPavers;uniform float uSouthwestMosaicBase;uniform float uV227GroveLawn;uniform float uV229SouthInnerTone;uniform float uV235Yard;uniform float uV237ScienceCourt;uniform float uV239LongRoof;uniform sampler2D uV227GroveTile;uniform float uDiningSouthMembrane;uniform sampler2D uSouthwestMosaicTile;uniform float uAnnexGableFacing;uniform float uOuterLimestone;uniform float uGardenRoadTone;uniform float uMainTurfBands;uniform sampler2D uShadowMap;uniform float uShadowEnabled;out vec4 o;
 float shadowVis(vec3 N){if(uShadowEnabled<0.5)return 1.0;vec3 s=vLS.xyz/vLS.w*.5+.5;if(s.x<=0.0||s.x>=1.0||s.y<=0.0||s.y>=1.0||s.z<=0.0||s.z>=1.0)return 1.0;float bias=max(.0018*(1.0-max(dot(N,normalize(uSun)),0.0)),.00055);vec2 texel=vec2(1.0/2048.0);float v=0.0;
  if(uMainTurfBands>.5){
   // Evaluate PCF samples at the grass plane, not the centre pixel's depth.
@@ -580,6 +580,211 @@ vec3 v235YardTone(vec3 c,vec2 xy){
  return mix(b*12.92,1.055*pow(b,vec3(1./2.4))-vec3(.055),step(vec3(.0031308),b));
 }
 
+// Bounded surface treatment on the verified V219 top, no other roofs or side faces.
+vec3 v239LongRoofTone(vec3 c,vec2 p){
+ float x=p.x;float y=p.y;
+ float roofx=(x-60.000000000);
+ float roofy=(y+72.000000000);
+ float low_u=(roofx*0.480000000);
+ float low_v=(roofy*0.270000000);
+ float low_cellx=floor(low_u);
+ float low_celly=floor(low_v);
+ float low_stepx=(low_cellx+1.000000000);
+ float low_stepy=(low_celly+1.000000000);
+ float low_fracx=fract(low_u);
+ float low_rx=smoothstep(0.000000000,1.000000000,low_fracx);
+ float low_fracy=fract(low_v);
+ float low_ry=smoothstep(0.000000000,1.000000000,low_fracy);
+ float low_0x=(low_cellx*37.000000000);
+ float low_0y=(low_celly*59.000000000);
+ float low_0comb=(low_0x+low_0y);
+ float low_0norm=(low_0comb/163.000000000);
+ float low_0part=fract(low_0norm);
+ float low_0shift=(low_0part+0.271000000);
+ float low_0quadratic=(low_0shift*low_0shift);
+ float low_0scale=(low_0quadratic*43.810000000);
+ float low_0val=fract(low_0scale);
+ float low_1x=(low_stepx*37.000000000);
+ float low_1y=(low_celly*59.000000000);
+ float low_1comb=(low_1x+low_1y);
+ float low_1norm=(low_1comb/163.000000000);
+ float low_1part=fract(low_1norm);
+ float low_1shift=(low_1part+0.271000000);
+ float low_1quadratic=(low_1shift*low_1shift);
+ float low_1scale=(low_1quadratic*43.810000000);
+ float low_1val=fract(low_1scale);
+ float low_2x=(low_cellx*37.000000000);
+ float low_2y=(low_stepy*59.000000000);
+ float low_2comb=(low_2x+low_2y);
+ float low_2norm=(low_2comb/163.000000000);
+ float low_2part=fract(low_2norm);
+ float low_2shift=(low_2part+0.271000000);
+ float low_2quadratic=(low_2shift*low_2shift);
+ float low_2scale=(low_2quadratic*43.810000000);
+ float low_2val=fract(low_2scale);
+ float low_3x=(low_stepx*37.000000000);
+ float low_3y=(low_stepy*59.000000000);
+ float low_3comb=(low_3x+low_3y);
+ float low_3norm=(low_3comb/163.000000000);
+ float low_3part=fract(low_3norm);
+ float low_3shift=(low_3part+0.271000000);
+ float low_3quadratic=(low_3shift*low_3shift);
+ float low_3scale=(low_3quadratic*43.810000000);
+ float low_3val=fract(low_3scale);
+ float low_lineadelta=(low_1val-low_0val);
+ float low_linealerp=(low_rx*low_lineadelta);
+ float low_linea=(low_0val+low_linealerp);
+ float low_linebdelta=(low_3val-low_2val);
+ float low_lineblerp=(low_rx*low_linebdelta);
+ float low_lineb=(low_2val+low_lineblerp);
+ float low_noisedelta=(low_lineb-low_linea);
+ float low_noiselerp=(low_ry*low_noisedelta);
+ float low_noise=(low_linea+low_noiselerp);
+ float roll_u=(roofx*1.210000000);
+ float roll_v=(roofy*0.780000000);
+ float roll_cellx=floor(roll_u);
+ float roll_celly=floor(roll_v);
+ float roll_stepx=(roll_cellx+1.000000000);
+ float roll_stepy=(roll_celly+1.000000000);
+ float roll_fracx=fract(roll_u);
+ float roll_rx=smoothstep(0.000000000,1.000000000,roll_fracx);
+ float roll_fracy=fract(roll_v);
+ float roll_ry=smoothstep(0.000000000,1.000000000,roll_fracy);
+ float roll_0x=(roll_cellx*37.000000000);
+ float roll_0y=(roll_celly*59.000000000);
+ float roll_0comb=(roll_0x+roll_0y);
+ float roll_0norm=(roll_0comb/163.000000000);
+ float roll_0part=fract(roll_0norm);
+ float roll_0shift=(roll_0part+0.271000000);
+ float roll_0quadratic=(roll_0shift*roll_0shift);
+ float roll_0scale=(roll_0quadratic*43.810000000);
+ float roll_0val=fract(roll_0scale);
+ float roll_1x=(roll_stepx*37.000000000);
+ float roll_1y=(roll_celly*59.000000000);
+ float roll_1comb=(roll_1x+roll_1y);
+ float roll_1norm=(roll_1comb/163.000000000);
+ float roll_1part=fract(roll_1norm);
+ float roll_1shift=(roll_1part+0.271000000);
+ float roll_1quadratic=(roll_1shift*roll_1shift);
+ float roll_1scale=(roll_1quadratic*43.810000000);
+ float roll_1val=fract(roll_1scale);
+ float roll_2x=(roll_cellx*37.000000000);
+ float roll_2y=(roll_stepy*59.000000000);
+ float roll_2comb=(roll_2x+roll_2y);
+ float roll_2norm=(roll_2comb/163.000000000);
+ float roll_2part=fract(roll_2norm);
+ float roll_2shift=(roll_2part+0.271000000);
+ float roll_2quadratic=(roll_2shift*roll_2shift);
+ float roll_2scale=(roll_2quadratic*43.810000000);
+ float roll_2val=fract(roll_2scale);
+ float roll_3x=(roll_stepx*37.000000000);
+ float roll_3y=(roll_stepy*59.000000000);
+ float roll_3comb=(roll_3x+roll_3y);
+ float roll_3norm=(roll_3comb/163.000000000);
+ float roll_3part=fract(roll_3norm);
+ float roll_3shift=(roll_3part+0.271000000);
+ float roll_3quadratic=(roll_3shift*roll_3shift);
+ float roll_3scale=(roll_3quadratic*43.810000000);
+ float roll_3val=fract(roll_3scale);
+ float roll_lineadelta=(roll_1val-roll_0val);
+ float roll_linealerp=(roll_rx*roll_lineadelta);
+ float roll_linea=(roll_0val+roll_linealerp);
+ float roll_linebdelta=(roll_3val-roll_2val);
+ float roll_lineblerp=(roll_rx*roll_linebdelta);
+ float roll_lineb=(roll_2val+roll_lineblerp);
+ float roll_noisedelta=(roll_lineb-roll_linea);
+ float roll_noiselerp=(roll_ry*roll_noisedelta);
+ float roll_noise=(roll_linea+roll_noiselerp);
+ float fine_u=(roofx*5.250000000);
+ float fine_v=(roofy*4.410000000);
+ float fine_cellx=floor(fine_u);
+ float fine_celly=floor(fine_v);
+ float fine_stepx=(fine_cellx+1.000000000);
+ float fine_stepy=(fine_celly+1.000000000);
+ float fine_fracx=fract(fine_u);
+ float fine_rx=smoothstep(0.000000000,1.000000000,fine_fracx);
+ float fine_fracy=fract(fine_v);
+ float fine_ry=smoothstep(0.000000000,1.000000000,fine_fracy);
+ float fine_0x=(fine_cellx*37.000000000);
+ float fine_0y=(fine_celly*59.000000000);
+ float fine_0comb=(fine_0x+fine_0y);
+ float fine_0norm=(fine_0comb/163.000000000);
+ float fine_0part=fract(fine_0norm);
+ float fine_0shift=(fine_0part+0.271000000);
+ float fine_0quadratic=(fine_0shift*fine_0shift);
+ float fine_0scale=(fine_0quadratic*43.810000000);
+ float fine_0val=fract(fine_0scale);
+ float fine_1x=(fine_stepx*37.000000000);
+ float fine_1y=(fine_celly*59.000000000);
+ float fine_1comb=(fine_1x+fine_1y);
+ float fine_1norm=(fine_1comb/163.000000000);
+ float fine_1part=fract(fine_1norm);
+ float fine_1shift=(fine_1part+0.271000000);
+ float fine_1quadratic=(fine_1shift*fine_1shift);
+ float fine_1scale=(fine_1quadratic*43.810000000);
+ float fine_1val=fract(fine_1scale);
+ float fine_2x=(fine_cellx*37.000000000);
+ float fine_2y=(fine_stepy*59.000000000);
+ float fine_2comb=(fine_2x+fine_2y);
+ float fine_2norm=(fine_2comb/163.000000000);
+ float fine_2part=fract(fine_2norm);
+ float fine_2shift=(fine_2part+0.271000000);
+ float fine_2quadratic=(fine_2shift*fine_2shift);
+ float fine_2scale=(fine_2quadratic*43.810000000);
+ float fine_2val=fract(fine_2scale);
+ float fine_3x=(fine_stepx*37.000000000);
+ float fine_3y=(fine_stepy*59.000000000);
+ float fine_3comb=(fine_3x+fine_3y);
+ float fine_3norm=(fine_3comb/163.000000000);
+ float fine_3part=fract(fine_3norm);
+ float fine_3shift=(fine_3part+0.271000000);
+ float fine_3quadratic=(fine_3shift*fine_3shift);
+ float fine_3scale=(fine_3quadratic*43.810000000);
+ float fine_3val=fract(fine_3scale);
+ float fine_lineadelta=(fine_1val-fine_0val);
+ float fine_linealerp=(fine_rx*fine_lineadelta);
+ float fine_linea=(fine_0val+fine_linealerp);
+ float fine_linebdelta=(fine_3val-fine_2val);
+ float fine_lineblerp=(fine_rx*fine_linebdelta);
+ float fine_lineb=(fine_2val+fine_lineblerp);
+ float fine_noisedelta=(fine_lineb-fine_linea);
+ float fine_noiselerp=(fine_ry*fine_noisedelta);
+ float fine_noise=(fine_linea+fine_noiselerp);
+ float softgray=(low_noise*0.105000000);
+ float groundGray=(0.059000000+softgray);
+ float spotsBig=smoothstep(0.460000000,0.880000000,roll_noise);
+ float spotsSmall=smoothstep(0.340000000,0.900000000,fine_noise);
+ float joined_mottle=(spotsBig*spotsSmall);
+ float speck_coverage=(0.490000000*joined_mottle);
+ float linedelta=(x-63.060000000);
+ float roll_phase=(linedelta/1.420000000);
+ float stripfrac=fract(roll_phase);
+ float dist_midline=(stripfrac-0.500000000);
+ float near_seam=abs(dist_midline);
+ float seam_fall=smoothstep(0.014000000,0.057000000,near_seam);
+ float join=(1.000000000-seam_fall);
+ float jointed_weather=(roll_noise*0.460000000);
+ float patchy_joint=(0.360000000+jointed_weather);
+ float joint_visibility=(join*patchy_joint);
+ float thin_join=(0.100000000*joint_visibility);
+ float patina=(groundGray+speck_coverage);
+ float spread=(patina-thin_join);
+ float pattern=clamp(spread,0.,1.);
+ float limitxa=smoothstep(62.730000000,63.300000000,x);
+ float limitxc=smoothstep(69.400000000,70.030000000,x);
+ float limitxb=(1.000000000-limitxc);
+ float limitx=(limitxa*limitxb);
+ float limitya=smoothstep(-69.990000000,-68.550000000,y);
+ float limityc=smoothstep(-26.270000000,-25.090000000,y);
+ float limityb=(1.000000000-limityc);
+ float limity=(limitya*limityb);
+ float soft_limits=(limitx*limity);
+ if(soft_limits<=0.)return c;
+ vec3 previous=mix(c/12.92,pow((c+vec3(.055))/1.055,vec3(2.4)),step(vec3(.04045),c));
+ vec3 alum=mix(vec3(0.025500000,0.024500000,0.021500000),vec3(0.091000000,0.086000000,0.077000000),pattern);
+ vec3 mixed=mix(previous,alum,soft_limits);
+ return mix(mixed*12.92,1.055*pow(mixed,vec3(1./2.4))-vec3(.055),step(vec3(.0031308),mixed));
+}
 vec3 v237ScienceCourtTone(vec3 c,vec2 p){
  float mixWeight=smoothstep(38.670000000,39.850000000,p.x)*(1.-smoothstep(58.000000000,60.180000000,p.x))*smoothstep(-89.830000000,-88.600000000,p.y)*(1.-smoothstep(-46.050000000,-44.025000000,p.y))*0.910000000;
  if(mixWeight<=0.)return c;
@@ -587,10 +792,10 @@ vec3 v237ScienceCourtTone(vec3 c,vec2 p){
  vec3 mixed=mix(original,vec3(0.295000000,0.204000000,0.204000000),mixWeight);
  return mix(mixed*12.92,1.055*pow(mixed,vec3(1./2.4))-vec3(.055),step(vec3(.0031308),mixed));
 }
-void main(){vec3 N=uSmooth>.5?normalize(vN):normalize(cross(dFdx(vP),dFdy(vP)));if(!gl_FrontFacing)N=-N;vec3 tint=dormPanelTint(N);if(uV237ScienceCourt>.5&&N.z>.98)tint=v237ScienceCourtTone(tint,vP.xy);if(uV235Yard>.5&&N.z>.98)tint=v235YardTone(tint,vP.xy);if(uV229SouthInnerTone>.5&&N.z>.98)tint=v229SouthInnerShade(tint,vP.xy);if(uV227GroveLawn>.5&&N.z>.98&&abs(vP.z-.175)<.0001)tint=v227GroveLawn(vP.xy);if(uDiningSouthMembrane>.5&&N.z>.98&&abs(vP.z-11.4)<.0001)tint=diningSouthRoofMembrane(tint,vP.xy);if(uSouthwestMosaicBase>.5&&N.z>.98&&abs(vP.z-.175)<.0001)tint=southwestMosaicBase(tint,vP.xy);if(uMainTurfBands>.5)tint=mainTurfBands(tint,vP.xy);if(uV219LowCover>.5&&N.z>.98&&abs(vP.z-.1)<.0001)tint=gardenLowCoverTone(tint,vP.xy);if(uGardenRoadTone>.5)tint=gardenRoadTone(tint,vP.xy);if(uV220DormRoadTone>.5&&N.z>.98&&abs(vP.z-.175)<.0001)tint=dormEastMainRoadTone(tint,vP.xy);if(uV223DormQuadPavers>.5&&N.z>.98&&abs(vP.z-.175)<.0001)tint=dormQuadPavers(vP.xy);if(uOuterLimestone>.5)tint=outerLimestoneTone(tint,vP.xy);if(uAnnexGableFacing>.5)tint=annexGableFacing(tint,vP);if(uWestPaving>.5&&N.z>.96&&abs(vP.z-.175)<.00015){tint=westInlayTint(tint,vP.xy);if(uGardenCrossTone>.5)tint=gardenPadCrossTone(tint,vP.xy);}if(uTableConcrete>.5&&abs(N.z)>.78){float p=padNoise(vP.xy*.88);float r=padNoise(vP.xy*3.7);tint*=.936+.091*p+.031*r;if(uTableConcrete>1.5&&abs(vP.z-.165)<.00015)tint*=1.0-tableSurfaceJoint(vP);}float opacity=uC.a;if(uWoodlandRelief>.5){float grade=vP.z-.100;opacity*=smoothstep(.010,.270,grade);if(opacity<.001)discard;float variation=.55+.23*sin(vP.x*.92+vP.y*.58)+.15*cos(vP.y*1.4-vP.x*.44);tint*=1.0+smoothstep(.22,.91,grade)*(.042+.054*variation);}if(uLightingEnabled<.5){o=vec4(tint,opacity);return;}vec3 L=normalize(uSun),V=normalize(uEye-vP),H=normalize(L+V);float nd=max(dot(N,L),0.0),sv=shadowVis(N);float hemi=.50+.22*max(N.z,0.0);float back=.09*max(dot(N,normalize(vec3(-L.x,-L.y,.35))),0.0);float gloss=mix(120.0,10.0,clamp(uRoughness,0.0,1.0));float spec=pow(max(dot(N,H),0.0),gloss)*mix(.16,1.05,uMetallic)*(0.28+0.72*sv);vec3 R=reflect(-V,N);float sky=clamp(R.z*.5+.5,0.0,1.0);vec3 env=mix(vec3(.24,.30,.25),vec3(.82,.88,.91),sky);vec3 base=tint*(hemi+(0.18+0.82*sv)*.62*nd+back);base=mix(base,env*tint*1.35,uMetallic*.52);vec3 c=base+vec3(spec);c+=pow(1.0-max(dot(N,V),0.0),3.0)*.035;float dist=length(uEye-vP);float fog=clamp((dist-420.0)/780.0,0.0,.42);c=mix(c,vec3(.72,.79,.82),fog);c=pow(max(c,vec3(0.0)),vec3(.92));o=vec4(c,opacity);}`;
+void main(){vec3 N=uSmooth>.5?normalize(vN):normalize(cross(dFdx(vP),dFdy(vP)));if(!gl_FrontFacing)N=-N;vec3 tint=dormPanelTint(N);if(uV239LongRoof>.5&&N.z>.98&&abs(vP.z-17.755111694)<.0001)tint=v239LongRoofTone(tint,vP.xy);if(uV237ScienceCourt>.5&&N.z>.98)tint=v237ScienceCourtTone(tint,vP.xy);if(uV235Yard>.5&&N.z>.98)tint=v235YardTone(tint,vP.xy);if(uV229SouthInnerTone>.5&&N.z>.98)tint=v229SouthInnerShade(tint,vP.xy);if(uV227GroveLawn>.5&&N.z>.98&&abs(vP.z-.175)<.0001)tint=v227GroveLawn(vP.xy);if(uDiningSouthMembrane>.5&&N.z>.98&&abs(vP.z-11.4)<.0001)tint=diningSouthRoofMembrane(tint,vP.xy);if(uSouthwestMosaicBase>.5&&N.z>.98&&abs(vP.z-.175)<.0001)tint=southwestMosaicBase(tint,vP.xy);if(uMainTurfBands>.5)tint=mainTurfBands(tint,vP.xy);if(uV219LowCover>.5&&N.z>.98&&abs(vP.z-.1)<.0001)tint=gardenLowCoverTone(tint,vP.xy);if(uGardenRoadTone>.5)tint=gardenRoadTone(tint,vP.xy);if(uV220DormRoadTone>.5&&N.z>.98&&abs(vP.z-.175)<.0001)tint=dormEastMainRoadTone(tint,vP.xy);if(uV223DormQuadPavers>.5&&N.z>.98&&abs(vP.z-.175)<.0001)tint=dormQuadPavers(vP.xy);if(uOuterLimestone>.5)tint=outerLimestoneTone(tint,vP.xy);if(uAnnexGableFacing>.5)tint=annexGableFacing(tint,vP);if(uWestPaving>.5&&N.z>.96&&abs(vP.z-.175)<.00015){tint=westInlayTint(tint,vP.xy);if(uGardenCrossTone>.5)tint=gardenPadCrossTone(tint,vP.xy);}if(uTableConcrete>.5&&abs(N.z)>.78){float p=padNoise(vP.xy*.88);float r=padNoise(vP.xy*3.7);tint*=.936+.091*p+.031*r;if(uTableConcrete>1.5&&abs(vP.z-.165)<.00015)tint*=1.0-tableSurfaceJoint(vP);}float opacity=uC.a;if(uWoodlandRelief>.5){float grade=vP.z-.100;opacity*=smoothstep(.010,.270,grade);if(opacity<.001)discard;float variation=.55+.23*sin(vP.x*.92+vP.y*.58)+.15*cos(vP.y*1.4-vP.x*.44);tint*=1.0+smoothstep(.22,.91,grade)*(.042+.054*variation);}if(uLightingEnabled<.5){o=vec4(tint,opacity);return;}vec3 L=normalize(uSun),V=normalize(uEye-vP),H=normalize(L+V);float nd=max(dot(N,L),0.0),sv=shadowVis(N);float hemi=.50+.22*max(N.z,0.0);float back=.09*max(dot(N,normalize(vec3(-L.x,-L.y,.35))),0.0);float gloss=mix(120.0,10.0,clamp(uRoughness,0.0,1.0));float spec=pow(max(dot(N,H),0.0),gloss)*mix(.16,1.05,uMetallic)*(0.28+0.72*sv);vec3 R=reflect(-V,N);float sky=clamp(R.z*.5+.5,0.0,1.0);vec3 env=mix(vec3(.24,.30,.25),vec3(.82,.88,.91),sky);vec3 base=tint*(hemi+(0.18+0.82*sv)*.62*nd+back);base=mix(base,env*tint*1.35,uMetallic*.52);vec3 c=base+vec3(spec);c+=pow(1.0-max(dot(N,V),0.0),3.0)*.035;float dist=length(uEye-vP);float fog=clamp((dist-420.0)/780.0,0.0,.42);c=mix(c,vec3(.72,.79,.82),fog);c=pow(max(c,vec3(0.0)),vec3(.92));o=vec4(c,opacity);}`;
 function sh(type,src){const x=gl.createShader(type);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
-const loc={lighting:gl.getUniformLocation(pr,'uLightingEnabled'),p:gl.getAttribLocation(pr,'aP'),n:gl.getAttribLocation(pr,'aN'),smooth:gl.getUniformLocation(pr,'uSmooth'),vp:gl.getUniformLocation(pr,'uVP'),lightvp:gl.getUniformLocation(pr,'uLightVP'),c:gl.getUniformLocation(pr,'uC'),sun:gl.getUniformLocation(pr,'uSun'),eye:gl.getUniformLocation(pr,'uEye'),shadow:gl.getUniformLocation(pr,'uShadowMap'),shadowEnabled:gl.getUniformLocation(pr,'uShadowEnabled'),metallic:gl.getUniformLocation(pr,'uMetallic'),roughness:gl.getUniformLocation(pr,'uRoughness'),dormPanel:gl.getUniformLocation(pr,'uDormPanelFinish'),woodlandRelief:gl.getUniformLocation(pr,'uWoodlandRelief'),tableConcrete:gl.getUniformLocation(pr,'uTableConcrete'),westPaving:gl.getUniformLocation(pr,'uWestPaving'),gardenCrossTone:gl.getUniformLocation(pr,'uGardenCrossTone'),gardenLowCover:gl.getUniformLocation(pr,'uV219LowCover'),dormMainRoadTone:gl.getUniformLocation(pr,'uV220DormRoadTone'),dormQuadPavers:gl.getUniformLocation(pr,'uV223DormQuadPavers'),southwestMosaicBase:gl.getUniformLocation(pr,'uSouthwestMosaicBase'),v227GroveLawn:gl.getUniformLocation(pr,'uV227GroveLawn'),v229SouthInnerTone:gl.getUniformLocation(pr,'uV229SouthInnerTone'),v235Yard:gl.getUniformLocation(pr,'uV235Yard'),v237ScienceCourt:gl.getUniformLocation(pr,'uV237ScienceCourt'),v227GroveTile:gl.getUniformLocation(pr,'uV227GroveTile'),diningSouthMembrane:gl.getUniformLocation(pr,'uDiningSouthMembrane'),southwestMosaicTile:gl.getUniformLocation(pr,'uSouthwestMosaicTile'),annexGableFacing:gl.getUniformLocation(pr,'uAnnexGableFacing'),outerLimestone:gl.getUniformLocation(pr,'uOuterLimestone'),gardenRoadTone:gl.getUniformLocation(pr,'uGardenRoadTone'),turfBands:gl.getUniformLocation(pr,'uMainTurfBands')};
+const loc={lighting:gl.getUniformLocation(pr,'uLightingEnabled'),p:gl.getAttribLocation(pr,'aP'),n:gl.getAttribLocation(pr,'aN'),smooth:gl.getUniformLocation(pr,'uSmooth'),vp:gl.getUniformLocation(pr,'uVP'),lightvp:gl.getUniformLocation(pr,'uLightVP'),c:gl.getUniformLocation(pr,'uC'),sun:gl.getUniformLocation(pr,'uSun'),eye:gl.getUniformLocation(pr,'uEye'),shadow:gl.getUniformLocation(pr,'uShadowMap'),shadowEnabled:gl.getUniformLocation(pr,'uShadowEnabled'),metallic:gl.getUniformLocation(pr,'uMetallic'),roughness:gl.getUniformLocation(pr,'uRoughness'),dormPanel:gl.getUniformLocation(pr,'uDormPanelFinish'),woodlandRelief:gl.getUniformLocation(pr,'uWoodlandRelief'),tableConcrete:gl.getUniformLocation(pr,'uTableConcrete'),westPaving:gl.getUniformLocation(pr,'uWestPaving'),gardenCrossTone:gl.getUniformLocation(pr,'uGardenCrossTone'),gardenLowCover:gl.getUniformLocation(pr,'uV219LowCover'),dormMainRoadTone:gl.getUniformLocation(pr,'uV220DormRoadTone'),dormQuadPavers:gl.getUniformLocation(pr,'uV223DormQuadPavers'),southwestMosaicBase:gl.getUniformLocation(pr,'uSouthwestMosaicBase'),v227GroveLawn:gl.getUniformLocation(pr,'uV227GroveLawn'),v229SouthInnerTone:gl.getUniformLocation(pr,'uV229SouthInnerTone'),v235Yard:gl.getUniformLocation(pr,'uV235Yard'),v237ScienceCourt:gl.getUniformLocation(pr,'uV237ScienceCourt'),v239LongRoof:gl.getUniformLocation(pr,'uV239LongRoof'),v227GroveTile:gl.getUniformLocation(pr,'uV227GroveTile'),diningSouthMembrane:gl.getUniformLocation(pr,'uDiningSouthMembrane'),southwestMosaicTile:gl.getUniformLocation(pr,'uSouthwestMosaicTile'),annexGableFacing:gl.getUniformLocation(pr,'uAnnexGableFacing'),outerLimestone:gl.getUniformLocation(pr,'uOuterLimestone'),gardenRoadTone:gl.getUniformLocation(pr,'uGardenRoadTone'),turfBands:gl.getUniformLocation(pr,'uMainTurfBands')};
 function makeBuf(data,target){const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,data,gl.STATIC_DRAW);return b}
 let triCount=0;
 let adminLegacyGableParts=[];
@@ -1335,6 +1540,7 @@ if(json.asset?.extras?.native_scene_version===180){
  const linear=json.asset?.extras?.campus_color_encoding==='LINEAR_GLTFFACTORS_V143';
  const tint=c=>linear?c.map((v,i)=>i===3?v:(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055)):c;
  const fp=a=>{let h=2166136261;for(const k of new Uint8Array(a.buffer,a.byteOffset,a.byteLength))h=Math.imul(h^k,16777619)>>>0;return h;};
+ const v239LongRoofGuard={"n":252,"ni":162,"ph":1169621886,"ih":1007454651,"batch":3,"z":17.755111694335938,"bytes":5364,"faces":[10,11,12,19,20,21],"oldRGBA":[0.024157632142305374,0.023153366521000862,0.020288562402129173,1],"oldRoughness":0.7400000095367432,"oldMetallic":0};
  // Keep the previous wing-window attachment intact unless the annex replacement is ready.
  const annexCarrySpec={"batch":0,"n":552,"ni":804,"ph":2173058821,"ih":1945633409,"rows":[192,265],"max_raw_delta":1.2024773354823992e-06};
  const adminNorthRedScope=[{"slot":1,"n":36,"ni":72,"ph":2975375253,"ih":4185138637,"remove":[12,13,14,15,16,17,18,19,20,21,22,23]},{"slot":2,"n":480,"ni":720,"ph":525864841,"ih":1743308213,"remove":[120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239]}];
@@ -1502,7 +1708,7 @@ if(json.asset?.extras?.native_scene_version===180){
    for(let k=0;k<txt.length;k++)bytes[k]=txt.charCodeAt(k);
    const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
    const ready=[];
-   let carryCandidate=null,domeAnnexCandidate=null;
+   let carryCandidate=null,domeAnnexCandidate=null,v239LongRoofReady=false;
    for(const [bi,m] of spec.batch.entries()){
     if(m.n<3||m.tri%3||m.offset+12*m.n>data.byteLength||m.face+2*m.tri>data.byteLength)throw Error('外饰缓冲尺寸错误');
     const pos=new Float32Array(data,m.offset,m.n*3),ix=new Uint16Array(data,m.face,m.tri);
@@ -1526,6 +1732,15 @@ if(json.asset?.extras?.native_scene_version===180){
     const draw={pb:makeBuf(pos,gl.ARRAY_BUFFER),ib:makeBuf(ix,gl.ELEMENT_ARRAY_BUFFER),nb:eastMatchingNormal,
      count:ix.length,itype:gl.UNSIGNED_SHORT,col:tint(m.rgba),dormPanel:add.flag==='n1ShoulderDarkReliefFinish'&&m.dormPanel===true,annexGableFacing:add.flag==='diningNorthAnnexGableFacingFinish'&&m.northAnnexFacing===true,roughness:Number.isFinite(m.roughness)?m.roughness:.80,
      metallic:Number.isFinite(m.metallic)?m.metallic:0,transparent:blend,center:blend?m.sortCenter:spec.origin};
+    if(add.flag==='scienceDomeSideRecessFinish'&&bi===v239LongRoofGuard.batch){
+     const g=v239LongRoofGuard;
+     const faceOk=row=>Number.isInteger(row)&&row>=0&&row<ix.length/3&&[0,1,2].every(k=>Math.abs(pos[ix[3*row+k]*3+2]-g.z)<1.e-5);
+     if(pos.length===g.n&&ix.length===g.ni&&fp(pos)===g.ph&&fp(ix)===g.ih&&data.byteLength===g.bytes&&
+        spec.origin.every(x=>x===0)&&!draw.transparent&&m.rgba.every((x,i)=>x===g.oldRGBA[i])&&
+        m.roughness===g.oldRoughness&&m.metallic===g.oldMetallic&&g.faces.length===6&&g.faces.every(faceOk)){
+      draw.v239LongRoof=true;v239LongRoofReady=true;
+     }else console.warn('保留科学楼长屋面原色：V219 同位基准不符');
+    }
     if(capture)carryCandidate={draw,ix};
     if(capturesDome)domeAnnexCandidate={draw,ix,pos};
     ready.push(draw);
@@ -1730,6 +1945,7 @@ if(json.asset?.extras?.native_scene_version===180){
     canvas.dataset.centerFlagOriginalStoneFaces=String(plazaFlagStoneMask.faces);
    }
    if(add.flag==='adminGlazingBasePlinthFinish')canvas.dataset.adminPlinthGridCells='72';
+   if(v239LongRoofReady){canvas.dataset.scienceLongRoofMaterialFinish='ready';canvas.dataset.scienceLongRoofMaterialFaces=String(v239LongRoofGuard.faces.length);}
    canvas.dataset[add.flag]='ready';
    canvas.dataset[add.count]=String(add.n);
   }catch(e){console.warn('沿用原场景，未加载'+add.label+'：'+e.message);}
@@ -2377,7 +2593,7 @@ function actionDown(a){return keys.has(prefs.bindings[a])}
 let last=performance.now();
 function update(now){if(!settings.hidden){last=now;return;}let dt=Math.min(0.05,(now-last)/1000);last=now;const f=[Math.cos(state.yaw),Math.sin(state.yaw)],r=[Math.sin(state.yaw),-Math.cos(state.yaw)];let vx=0,vy=0,vz=0;if(actionDown('forward')){vx+=f[0];vy+=f[1]}if(actionDown('backward')){vx-=f[0];vy-=f[1]}if(actionDown('right')){vx+=r[0];vy+=r[1]}if(actionDown('left')){vx-=r[0];vy-=r[1]}if(actionDown('up'))vz+=1;if(actionDown('down'))vz-=1;vx+=f[0]*(-touchMoveY)+r[0]*touchMoveX;vy+=f[1]*(-touchMoveY)+r[1]*touchMoveX;const l=Math.hypot(vx,vy,vz)||1,s=prefs.speed*dt;state.pos[0]+=vx/l*s;state.pos[1]+=vy/l*s;state.pos[2]=Math.max(1.8,state.pos[2]+vz/l*s)}
 let frameFence=null,lastFrameState='',firstFramePending=true;
-function render(now){update(now);if(frameFence){const status=gl.clientWaitSync(frameFence,0,0);if(status===gl.TIMEOUT_EXPIRED){requestAnimationFrame(render);return;}gl.deleteSync(frameFence);frameFence=null;if(firstFramePending){firstFramePending=false;loadEl.textContent=touchMode?'模型已载入 · 左侧摇杆移动，滑动右侧屏幕转向':'模型已载入 · 按住画面左键转向，也可点击“进入鼠标视角”';loadEl.className='ok';}}const dpr=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));const frameState=[...state.pos,state.yaw,state.pitch,prefs.fov,lightingEnabled,w,h].join(',');if(frameState===lastFrameState){requestAnimationFrame(render);return;}if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.76,.82,.85,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(pr);const cp=Math.cos(state.pitch),dir=[cp*Math.cos(state.yaw),cp*Math.sin(state.yaw),Math.sin(state.pitch)],cen=[state.pos[0]+dir[0],state.pos[1]+dir[1],state.pos[2]+dir[2]],V=look(state.pos,cen,[0,0,1]),P=persp((prefs.fov||50)*Math.PI/180,w/h,Math.max(.08,Math.min(2,(state.pos[2]-25)*.04)),1800),VP=mul(P,V);gl.uniform1f(loc.lighting,lightingEnabled?1:0);gl.uniformMatrix4fv(loc.vp,false,new Float32Array(VP));gl.uniformMatrix4fv(loc.lightvp,false,new Float32Array(lightVP));gl.uniform3f(loc.sun,-.42,-.68,.92);gl.uniform3f(loc.eye,...state.pos);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(loc.shadow,0);if(southwestMosaicBedState){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,southwestMosaicBedState.tex);}gl.uniform1i(loc.southwestMosaicTile,1);if(v227GroveLawnState){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,v227GroveLawnState.tex);}gl.uniform1i(loc.v227GroveTile,2);gl.activeTexture(gl.TEXTURE0);gl.uniform1f(loc.shadowEnabled,shadowReady?1:0);const ordered=[...draws.filter(d=>!d.transparent),...draws.filter(d=>d.transparent).sort((a,b)=>(b.center[0]-a.center[0])*dir[0]+(b.center[1]-a.center[1])*dir[1]+(b.center[2]-a.center[2])*dir[2])];gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);for(const d of ordered){gl.depthMask(!d.transparent);gl.bindBuffer(gl.ARRAY_BUFFER,d.pb);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);gl.uniform1f(loc.smooth,d.nb?1:0);if(d.nb){gl.bindBuffer(gl.ARRAY_BUFFER,d.nb);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,0,0)}else{gl.disableVertexAttribArray(loc.n);gl.vertexAttrib3f(loc.n,0,0,1)}gl.uniform4fv(loc.c,new Float32Array(d.col));gl.uniform1f(loc.metallic,d.metallic);gl.uniform1f(loc.roughness,d.roughness);gl.uniform1f(loc.dormPanel,d.dormPanel?1:0);gl.uniform1f(loc.woodlandRelief,d.woodlandRelief?1:0);gl.uniform1f(loc.tableConcrete,d.tableConcrete??0);gl.uniform1f(loc.westPaving,d.westPaving?1:0);gl.uniform1f(loc.gardenCrossTone,gardenCrossToneOK&&d.westPaving?1:0);gl.uniform1f(loc.gardenLowCover,d.gardenLowCover?1:0);gl.uniform1f(loc.dormMainRoadTone,d.dormMainRoadTone?1:0);gl.uniform1f(loc.dormQuadPavers,d.dormQuadPavers?1:0);gl.uniform1f(loc.southwestMosaicBase,d.southwestMosaicBase?1:0);gl.uniform1f(loc.v227GroveLawn,d.v227GroveLawn?1:0);gl.uniform1f(loc.v229SouthInnerTone,d.southInnerWestTone?1:0);gl.uniform1f(loc.v235Yard,d.v235Yard?1:0);gl.uniform1f(loc.v237ScienceCourt,d.v237ScienceCourt?1:0);gl.uniform1f(loc.diningSouthMembrane,d.diningSouthMembrane?1:0);gl.uniform1f(loc.annexGableFacing,d.annexGableFacing?1:0);gl.uniform1f(loc.outerLimestone,d.outerLimestone?1:0);gl.uniform1f(loc.gardenRoadTone,d.roadMidTone?1:0);gl.uniform1f(loc.turfBands,d.turfBands?1:0);if(d.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,d.ib);gl.drawElements(gl.TRIANGLES,d.count,d.itype,0)}else gl.drawArrays(gl.TRIANGLES,0,d.count)}gl.depthMask(true);gl.disable(gl.BLEND);const yd=((state.yaw*180/Math.PI)%360+360)%360,pd=state.pitch*180/Math.PI;coordEl.textContent=`X ${state.pos[0].toFixed(1)}　Y ${state.pos[1].toFixed(1)}　Z ${state.pos[2].toFixed(1)}`;angleEl.textContent=`水平角 ${yd.toFixed(1)}°　俯仰角 ${pd.toFixed(1)}°`;frameFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();lastFrameState=frameState;requestAnimationFrame(render)}
+function render(now){update(now);if(frameFence){const status=gl.clientWaitSync(frameFence,0,0);if(status===gl.TIMEOUT_EXPIRED){requestAnimationFrame(render);return;}gl.deleteSync(frameFence);frameFence=null;if(firstFramePending){firstFramePending=false;loadEl.textContent=touchMode?'模型已载入 · 左侧摇杆移动，滑动右侧屏幕转向':'模型已载入 · 按住画面左键转向，也可点击“进入鼠标视角”';loadEl.className='ok';}}const dpr=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));const frameState=[...state.pos,state.yaw,state.pitch,prefs.fov,lightingEnabled,w,h].join(',');if(frameState===lastFrameState){requestAnimationFrame(render);return;}if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.76,.82,.85,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(pr);const cp=Math.cos(state.pitch),dir=[cp*Math.cos(state.yaw),cp*Math.sin(state.yaw),Math.sin(state.pitch)],cen=[state.pos[0]+dir[0],state.pos[1]+dir[1],state.pos[2]+dir[2]],V=look(state.pos,cen,[0,0,1]),P=persp((prefs.fov||50)*Math.PI/180,w/h,Math.max(.08,Math.min(2,(state.pos[2]-25)*.04)),1800),VP=mul(P,V);gl.uniform1f(loc.lighting,lightingEnabled?1:0);gl.uniformMatrix4fv(loc.vp,false,new Float32Array(VP));gl.uniformMatrix4fv(loc.lightvp,false,new Float32Array(lightVP));gl.uniform3f(loc.sun,-.42,-.68,.92);gl.uniform3f(loc.eye,...state.pos);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(loc.shadow,0);if(southwestMosaicBedState){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,southwestMosaicBedState.tex);}gl.uniform1i(loc.southwestMosaicTile,1);if(v227GroveLawnState){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,v227GroveLawnState.tex);}gl.uniform1i(loc.v227GroveTile,2);gl.activeTexture(gl.TEXTURE0);gl.uniform1f(loc.shadowEnabled,shadowReady?1:0);const ordered=[...draws.filter(d=>!d.transparent),...draws.filter(d=>d.transparent).sort((a,b)=>(b.center[0]-a.center[0])*dir[0]+(b.center[1]-a.center[1])*dir[1]+(b.center[2]-a.center[2])*dir[2])];gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);for(const d of ordered){gl.depthMask(!d.transparent);gl.bindBuffer(gl.ARRAY_BUFFER,d.pb);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);gl.uniform1f(loc.smooth,d.nb?1:0);if(d.nb){gl.bindBuffer(gl.ARRAY_BUFFER,d.nb);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,0,0)}else{gl.disableVertexAttribArray(loc.n);gl.vertexAttrib3f(loc.n,0,0,1)}gl.uniform4fv(loc.c,new Float32Array(d.col));gl.uniform1f(loc.metallic,d.metallic);gl.uniform1f(loc.roughness,d.roughness);gl.uniform1f(loc.dormPanel,d.dormPanel?1:0);gl.uniform1f(loc.woodlandRelief,d.woodlandRelief?1:0);gl.uniform1f(loc.tableConcrete,d.tableConcrete??0);gl.uniform1f(loc.westPaving,d.westPaving?1:0);gl.uniform1f(loc.gardenCrossTone,gardenCrossToneOK&&d.westPaving?1:0);gl.uniform1f(loc.gardenLowCover,d.gardenLowCover?1:0);gl.uniform1f(loc.dormMainRoadTone,d.dormMainRoadTone?1:0);gl.uniform1f(loc.dormQuadPavers,d.dormQuadPavers?1:0);gl.uniform1f(loc.southwestMosaicBase,d.southwestMosaicBase?1:0);gl.uniform1f(loc.v227GroveLawn,d.v227GroveLawn?1:0);gl.uniform1f(loc.v229SouthInnerTone,d.southInnerWestTone?1:0);gl.uniform1f(loc.v235Yard,d.v235Yard?1:0);gl.uniform1f(loc.v237ScienceCourt,d.v237ScienceCourt?1:0);gl.uniform1f(loc.v239LongRoof,d.v239LongRoof?1:0);gl.uniform1f(loc.diningSouthMembrane,d.diningSouthMembrane?1:0);gl.uniform1f(loc.annexGableFacing,d.annexGableFacing?1:0);gl.uniform1f(loc.outerLimestone,d.outerLimestone?1:0);gl.uniform1f(loc.gardenRoadTone,d.roadMidTone?1:0);gl.uniform1f(loc.turfBands,d.turfBands?1:0);if(d.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,d.ib);gl.drawElements(gl.TRIANGLES,d.count,d.itype,0)}else gl.drawArrays(gl.TRIANGLES,0,d.count)}gl.depthMask(true);gl.disable(gl.BLEND);const yd=((state.yaw*180/Math.PI)%360+360)%360,pd=state.pitch*180/Math.PI;coordEl.textContent=`X ${state.pos[0].toFixed(1)}　Y ${state.pos[1].toFixed(1)}　Z ${state.pos[2].toFixed(1)}`;angleEl.textContent=`水平角 ${yd.toFixed(1)}°　俯仰角 ${pd.toFixed(1)}°`;frameFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();lastFrameState=frameState;requestAnimationFrame(render)}
 reticle.style.display='none';requestAnimationFrame(render);
 
 }

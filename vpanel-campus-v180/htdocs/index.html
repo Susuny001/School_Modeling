@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-campus-release="265">
+<html lang="zh-CN" data-campus-release="266">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Campus V265 · 第一人称自由移动</title>
+<title>Campus V266 · 第一人称自由移动</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fb5c1;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;outline:none}.hud{position:fixed;left:14px;top:14px;z-index:5;background:rgba(16,20,23,.86);color:#f7f7f7;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.26);min-width:310px;font-size:13px;line-height:1.5;backdrop-filter:blur(4px)}.title{font-size:15px;font-weight:750;margin-bottom:2px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{opacity:.78}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.22);background:#252c31;color:white;border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:#333d44}.settings{position:fixed;right:14px;top:14px;z-index:8;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:rgba(18,22,26,.95);color:#fff;padding:14px;border:1px solid rgba(255,255,255,.19);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.settings[hidden]{display:none}.settings h2{font-size:17px;margin:0 0 8px}.settingline{display:grid;grid-template-columns:80px 1fr 58px;gap:9px;align-items:center;margin:8px 0}.bindgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.bind{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#20272c;border-radius:8px;padding:6px 8px}.bind button{min-width:82px}.overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.16);color:#fff;text-align:center}.overlay[hidden]{display:none}.enter{background:rgba(14,18,21,.88);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 22px;box-shadow:0 10px 32px rgba(0,0,0,.35);max-width:430px}.enter strong{display:block;font-size:21px;margin-bottom:7px}.enter small{display:block;opacity:.82;line-height:1.55}.reticle{position:fixed;z-index:4;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.reticle:before,.reticle:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.reticle:before{left:8px;top:2px;width:2px;height:14px}.reticle:after{left:2px;top:8px;width:14px;height:2px}.error{color:#ffb7b7}.ok{color:#c7f3c4}
 </style>
@@ -85,7 +85,7 @@ body.touch-device .reticle{display:none!important}
 <div class="reticle" id="reticle"></div>
 <div class="hud" id="hud">
   <div class="hudHead">
-    <div class="title">Campus V265 · 第一人称自由移动</div>
+    <div class="title">Campus V266 · 第一人称自由移动</div>
     <button id="hudToggle" type="button" aria-expanded="true">信息 ▾</button>
   </div>
   <div class="hudContent" id="hudContent">
@@ -4326,6 +4326,43 @@ if(json.asset?.extras?.native_scene_version===180){
   canvas.dataset.mainTrackEastOuterSlabFinish='ready';
   canvas.dataset.mainTrackEastOuterSlabFaces='158';
  }catch(e){if(pb)gl.deleteBuffer(pb);if(nb)gl.deleteBuffer(nb);console.warn('保留原跑道外缘：'+e.message);}
+}
+
+
+// Keep the original glazing, primary frame, roof slopes, right-hand rods and gray paint.
+if(json.asset?.extras?.native_scene_version===180){
+ const d={"anchor":{"name":"V176_clear_window_V176native","n":2250,"ni":3372,"ph":746307107,"ih":2261736609},"front":[-24.64728546142578,0.8951497673988342,18.959999084472656,8.199999809265137,3.8400001525878906],"legacy":{"n":240,"ni":360,"ph":146730021,"ih":429477557},"shaded":[0.3333333333333333,0.35294117647058826,0.3333333333333333,1],"rows":[12,13,14,15,16,17,18,19,20,21,22,23,36,37,38,39,40,41,42,43,44,45,46,47],"positions":[[4,-24.59723663330078,-4.040665626525879,19.099218368530273,-24.596784591674805,-4.012059211730957,20.412742614746094],[5,-24.59723663330078,-4.008634090423584,19.030780792236328,-24.596784591674805,-4.0376410484313965,20.341176986694336],[8,-24.59723663330078,-1.587272047996521,19.553436279296875,-24.596784591674805,-1.5521584749221802,21.51869773864746],[11,-24.59723663330078,-1.581266164779663,20.252342224121094,-24.596784591674805,-1.5520591735839844,19.533382415771484],[12,-24.59723663330078,-1.548233985900879,20.18343734741211,-24.596784591674805,-1.5776411294937134,19.461816787719727],[13,-24.59723663330078,-1.542228102684021,19.49249839782715,-24.596784591674805,-1.5775419473648071,21.44706153869629],[17,-24.59723663330078,0.8721272945404053,21.400312423706055,-24.596784591674805,0.9078415036201477,20.647016525268555],[20,-24.59723663330078,0.9181722402572632,21.33984375,-24.596784591674805,0.8824580311775208,20.575382232666016],[44,-24.518159866333008,-4.040665626525879,19.099218368530273,-24.517786026000977,-4.012059211730957,20.412742614746094],[45,-24.518159866333008,-4.008634090423584,19.030780792236328,-24.517786026000977,-4.0376410484313965,20.341176986694336],[48,-24.518159866333008,-1.587272047996521,19.553436279296875,-24.517786026000977,-1.5521584749221802,21.51869773864746],[51,-24.518159866333008,-1.581266164779663,20.252342224121094,-24.517786026000977,-1.5520591735839844,19.533382415771484],[52,-24.518159866333008,-1.548233985900879,20.18343734741211,-24.517786026000977,-1.5776411294937134,19.461816787719727],[53,-24.518159866333008,-1.542228102684021,19.49249839782715,-24.517786026000977,-1.5775419473648071,21.44706153869629],[57,-24.518159866333008,0.8721272945404053,21.400312423706055,-24.517786026000977,0.9078415036201477,20.647016525268555],[60,-24.518159866333008,0.9181722402572632,21.33984375,-24.517786026000977,0.8824580311775208,20.575382232666016]],"after":1111755457},b=adminLegacyGableParts?.[0];let pb=null;
+ try{
+  const fp=a=>{let h=2166136261;for(const x of new Uint8Array(a.buffer,a.byteOffset,a.byteLength))h=Math.imul(h^x,16777619)>>>0;return h;};
+  const eq=(a,z)=>Array.isArray(a)&&Array.isArray(z)&&a.length===z.length&&a.every((x,i)=>x===z[i]);
+  if(!b||!draws.includes(b.draw)||!eq(b.draw.col,d.shaded)||b.draw.nb||b.draw.count!==d.legacy.ni||b.draw.itype!==gl.UNSIGNED_SHORT||
+     canvas.dataset.campusGableFinish!=='ready'||canvas.dataset.adminGableStandingRoofFinish!=='ready'||
+     d.anchor.name!=='V176_clear_window_V176native'||d.positions.length!==16||d.rows.length!==24)
+   throw Error('原三角饰框和原屋面未就绪');
+  const base=(json.meshes||[]).find(m=>m.name===d.anchor.name)?.primitives;
+  if(base?.length!==1)throw Error('原山墙基准缺失');
+  const q=base[0],A=accessor(q.attributes.POSITION),I=new Uint32Array(accessor(q.indices));
+  if(A.length!==d.anchor.n||I.length!==d.anchor.ni||fp(A)!==d.anchor.ph||fp(I)!==d.anchor.ih||
+     b.points.length!==d.legacy.n||b.indices.length!==d.legacy.ni||fp(b.points)!==d.legacy.ph||fp(b.indices)!==d.legacy.ih)
+   throw Error('装配基准已变化');
+  const [fx,cy,bz,half,rise]=d.front,P=new Float32Array(b.points),m=new Uint8Array(P.length/3);
+  for(const [i,x,y,z,X,Y,Z] of d.positions){
+   const h=(Z-bz)/rise,s=(Y-cy)/half;
+   if(!Number.isInteger(i)||i<0||i>=m.length||m[i]||P[3*i]!==x||P[3*i+1]!==y||P[3*i+2]!==z||X-fx<=.049||X-fx>=.132||
+      s<-.605||s>.005||h<.115||h>1-Math.abs(s)-.016)
+    throw Error('不能越过原左侧两斜杆范围');
+   P[3*i]=X;P[3*i+1]=Y;P[3*i+2]=Z;m[i]=1;
+  }
+  const rows=[];for(let i=0;i<b.indices.length;i+=3)
+   if(m[b.indices[i]]||m[b.indices[i+1]]||m[b.indices[i+2]])rows.push(i/3);
+  if(!eq(rows,d.rows)||fp(P)!==d.after)throw Error('原右半或外框可能受到改动');
+  pb=makeBuf(P,gl.ARRAY_BUFFER);
+  if(!pb||gl.getError()!==gl.NO_ERROR)throw Error('新斜杆没有绘制');
+  const old=b.draw.pb;b.draw.pb=pb;if(!draws.some(x=>x.pb===old))gl.deleteBuffer(old);
+  canvas.dataset.adminGableLeftBraceFinish='ready';
+  canvas.dataset.adminGableLeftBraceParts='2';
+  canvas.dataset.adminGableLeftBraceTriangles='24';
+ }catch(e){if(pb)gl.deleteBuffer(pb);console.warn('保留行政楼原左侧斜杆：'+e.message);}
 }
 
 // GPU buffers own their uploaded data; discard the CPU decode copies.

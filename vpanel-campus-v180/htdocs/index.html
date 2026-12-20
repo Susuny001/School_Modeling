@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-campus-release="258">
+<html lang="zh-CN" data-campus-release="259">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Campus V258 · 第一人称自由移动</title>
+<title>Campus V259 · 第一人称自由移动</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fb5c1;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;outline:none}.hud{position:fixed;left:14px;top:14px;z-index:5;background:rgba(16,20,23,.86);color:#f7f7f7;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.26);min-width:310px;font-size:13px;line-height:1.5;backdrop-filter:blur(4px)}.title{font-size:15px;font-weight:750;margin-bottom:2px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{opacity:.78}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.22);background:#252c31;color:white;border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:#333d44}.settings{position:fixed;right:14px;top:14px;z-index:8;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:rgba(18,22,26,.95);color:#fff;padding:14px;border:1px solid rgba(255,255,255,.19);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.settings[hidden]{display:none}.settings h2{font-size:17px;margin:0 0 8px}.settingline{display:grid;grid-template-columns:80px 1fr 58px;gap:9px;align-items:center;margin:8px 0}.bindgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.bind{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#20272c;border-radius:8px;padding:6px 8px}.bind button{min-width:82px}.overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.16);color:#fff;text-align:center}.overlay[hidden]{display:none}.enter{background:rgba(14,18,21,.88);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 22px;box-shadow:0 10px 32px rgba(0,0,0,.35);max-width:430px}.enter strong{display:block;font-size:21px;margin-bottom:7px}.enter small{display:block;opacity:.82;line-height:1.55}.reticle{position:fixed;z-index:4;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.reticle:before,.reticle:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.reticle:before{left:8px;top:2px;width:2px;height:14px}.reticle:after{left:2px;top:8px;width:14px;height:2px}.error{color:#ffb7b7}.ok{color:#c7f3c4}
 </style>
@@ -85,7 +85,7 @@ body.touch-device .reticle{display:none!important}
 <div class="reticle" id="reticle"></div>
 <div class="hud" id="hud">
   <div class="hudHead">
-    <div class="title">Campus V258 · 第一人称自由移动</div>
+    <div class="title">Campus V259 · 第一人称自由移动</div>
     <button id="hudToggle" type="button" aria-expanded="true">信息 ▾</button>
   </div>
   <div class="hudContent" id="hudContent">
@@ -1472,6 +1472,50 @@ if(json.asset?.extras?.native_scene_version===180){
     canvas.dataset.hexLowerTerracottaFinish='ready';
     canvas.dataset.hexLowerTerracottaFaces='12804';
    }catch(e){for(const b of allocations)gl.deleteBuffer(b);console.warn('沿用原下檐瓦色：'+e.message)}
+  }
+
+  // Only the southwestern blue-fascia opening. Compose with, rather than replacing, the prior south grille.
+  {
+   const allocated=[];
+   try{
+    const d={"source":{"j":12,"n":2664,"ni":4176,"p":843309081,"i":2955957537,"old":[87,57,47]},"rows":"H4sIAAAAAAACAwXBw4EDAAAAsEeWqW27q5R3tc21mwQEhYRFRMXEJSSlpGVk5eQVFJWUVVTV1DU0tbR1dPX0DQyNjE1M/fk3M7ewtLK2sbWzd3B0cnZxdXP38PTy9vH1A69xJ8KAAAAA","rowSeal":2732986181,"rowCount":64,"preserveRows":[702,703,712,713,752,753,760,761,772,773,788,789,806,807,904,905,926,927],"southRows":"H4sIAAAAAAACAwXBw4EDAAAAsE8GqG27q5R3tc39f00CgkLCIqJi4hKSUtIysnLyCopKyiqqauoamlraOrp6+gaGRsYmpv78m5lbWFpZ29ja2Ts4Ojm7uLq5e3h6efv4+gE+jVUTgAAAAA==","southRowSeal":1388114501,"southDraw":{"tri":112,"center":[-78.92169952392578,-82.949462890625,4.038730144500732]},"p":72,"n":384,"payload":"H4sIAAAAAAACA0WSa2hbZRzG/+26Nev93qRpkjXpmqxJr2vSrJfkTdcmVVjFaivuIpvDD9YxdWC7U6swcacdrJMJKqjwfjnx+sEpjG0wJv4/qAgKE4RKFREcm8wOQVE/ic85L+f1w//Xh+c5z5PTkH8/l5x+yeKpy6aYvV9y9GDR0Uaf5HfXivzxB2fFh/2SXzeLvPHdspiZlvzOkSKf8xvi5a8l3120+Oqrp8WjdyQ/O20xHV0Wdb9KHipYPP3pWbF5U/KLa2q/b07yiaNqf35E8tYFtb82KnnzvNqPP4TN42r/2Ibk/hfUfuoPyVdm1P4W9PIBtX/+C8m5MxaXza2Ki/dJXjxUdPRCt+SFi0W+EjLFjbjkwCtF7rxliPWC5D8fK/KXPyyJyDeSN56z+MLskjiwJfnHrMUPLhjCd0/ySsbiTzKmePJbyaurav/kw5KvH1P7haTkS2+o/bdSko+/pvYXZiWPPKH26XvJwRW13/2P5Ehe7f8FzZNqf+UXydfwf1kzp8Td3yS//YDSH+Ed7jyi9PxtyV2Hlfb8LNmYV9rtXvrM0N25nwzdjb1v6C7hc91u1DB093K1qbsTJabulnpN3V0bNHU3nvj/nbd+P6e7tna7tna7tna7tj6YkXz6ZNF5/6/ykg89rfQ6flfvLSmdzEm+9bzSt/E7SS8q7XZPnDJ0Nzxr6G5s3dDdzZuG7h7G9+N233zG1N3rZ0zdfepxU3f/Hjd192re1F37/d2urd2urd2urd2urYlKaCcRzkN15CUf6KN6OHUO65F7kPpAH/ISKqUKsAJePZw2sI0a4NQ7bEC+E2kb2Ia8lLZRJVgJrwGOH/RTI5wGh43IK5D6QT/ybVRGVWAVvEY47WA7NcFpdNiEvBJpO9iOvIy2UzVYDa8JTgAMUDOcJofNyKuQBsAA8u20g2rAGnjNcIJgkFrgNDtsQV6NNAgGke+gcqoFa+G1wAmBIWqF0+KwFXkN0hAYQl6O78wDeuC1wvGCXnyX5fhrsw55LVIv6EXeSREKg2HqADtoF+2mLoqCUYqBMdoDrwPeLtxuqDCSDlwXVAR5GBeF6sSTEVwMyl7pxO2hXuqhBJigOBinbuqjfhoAB2gQHKS98OLwunF9UAkkcVw/VA/yBG4AqhdP9uAGoeyVXtxeStMwpcAUJcEkDdE+GqFRcJTGwDEah5eEN4TbB5VCksSNQA0jT+FGodJ4chg3BmWvpHHjNEE5EqCgLJilDO2nSZoCpygP5qkALwsvg9sPJZBkcZNQOeQCNwU1gSdzuDyUvTKBK9B/KUhVAmAGAAA=","assetSeal":1547027621,"bytes":1632,"center":[-79.7871341882379,-82.45417171270037,4.047945657762533],"bounds":[[-79.98625253196289,-82.79626358016547,3.7860498428344727],[-79.5828426045072,-82.12203886146523,4.310659885406494]],"world":{"anchor":[-80.03731918334961,-82.02043914794922],"n":[-0.866024807708373,-0.5000010324326097],"t":[0.5000010324326097,-0.866024807708373],"span":0.985013835219816,"z":[3.7860498428344727,4.310659885406494]}};
+    for(const k of ['hexRidgeFinialFinish','hexUpperTileFinish','hexRidgeCurlFinish','hexSouthernLatticeFinish',
+                    'gardenHexUpperCornerTimbersFinish','gardenHexSouthOchreBeadsFinish','gardenHexSouthPaintFinish'])
+     if(canvas.dataset[k]!=='ready')throw Error('既有独立檐、柱头或正南折格未就绪');
+    const match=(a,b)=>a?.length===b.length&&b.every((x,i)=>a[i]===x);
+    const range=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
+    const I=pavilionOriginBatch(d.source),src=prepared[d.source.j];
+    const old=await pavilionPickedRows(d.southRows,64),row=await pavilionPickedRows(d.rows,d.rowCount);
+    if(d.source.j!==12||d.rowCount!==64||d.p!==72||d.n!==384||d.bytes!==1632||old.length!==64||row.length!==64||
+       canvas.dataset.hexSouthernLatticeParts!=='1'||canvas.dataset.hexSouthernLatticeOldFaces!=='64'||
+       canvas.dataset.hexSouthernLatticeTriangles!=='112'||d.southDraw.tri!==112||src.count!==I.length-3*old.length||
+       fingerprint(old)!==d.southRowSeal||fingerprint(row)!==d.rowSeal||!match(row,[808,809,810,811,812,813,814,815,816,817,818,819,820,821,822,823,824,825,826,827,828,829,830,831,832,833,834,835,836,837,838,839,872,873,874,875,876,877,878,879,880,881,882,883,884,885,886,887,888,889,890,891,892,893,894,895,896,897,898,899,900,901,902,903])||!match(old,[1040,1041,1042,1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1055,1056,1057,1058,1059,1060,1061,1062,1063,1064,1065,1066,1067,1068,1069,1070,1071,1104,1105,1106,1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1122,1123,1124,1125,1126,1127,1128,1129,1130,1131,1132,1133,1134,1135])||
+       !match(src.col,[87/255,57/255,47/255,1])||src.roughness!==0.7300000190734863||src.metallic!==0||src.transparent||
+       !prepared.some(q=>q!==src&&q.pb!==src.pb&&q.count===3*d.southDraw.tri&&match(q.center,d.southDraw.center)&&match(q.col,src.col)))
+     throw Error('西南旧格短肋、原木料或正南既有折格基准不符');
+    const forbidden=new Set([...old,...row]);
+    if(forbidden.size!==128||!match(d.preserveRows,[702,703,712,713,752,753,760,761,772,773,788,789,806,807,904,905,926,927])||d.preserveRows.some(j=>forbidden.has(j)))
+     throw Error('原中央框、侧框或已修正南选区相交');
+    const [rest]=pavilionPartIndices(I,[old,row]);
+    if(rest.length!==src.count-3*row.length)throw Error('西南外格和已修正南余格未能正确叠加');
+    const raw=await unpack(d.payload),offset=12*d.p;
+    if(raw.byteLength!==d.bytes||fingerprint(new Uint8Array(raw))!==d.assetSeal)throw Error('西南折框资源字节不符');
+    const P=new Float32Array(raw,0,3*d.p),F=new Uint16Array(raw,offset,d.n),w=d.world;
+    if(F.some(i=>i>=d.p)||!match(d.bounds[0],[-79.98625253196289,-82.79626358016547,3.7860498428344727])||!match(d.bounds[1],[-79.5828426045072,-82.12203886146523,4.310659885406494])||!match(w.anchor,[-80.03731918334961,-82.02043914794922])||
+       !match(w.n,[-0.866024807708373,-0.5000010324326097])||!match(w.t,[0.5000010324326097,-0.866024807708373])||!match(w.z,[3.7860498428344727,4.310659885406494])||w.span!==0.985013835219816)throw Error('西南折框比例、原平面或索引不符');
+    for(let i=0;i<P.length;i+=3){
+     const x=P[i],y=P[i+1],z=P[i+2],dx=x-w.anchor[0],dy=y-w.anchor[1];
+     if(![x,y,z].every((a,j)=>range(a,d.bounds[0][j]-.00002,d.bounds[1][j]+.00002))||
+        !range(dx*w.n[0]+dy*w.n[1],-.0161,.0161)||!range(dx*w.t[0]+dy*w.t[1],.099,w.span-.074))
+      throw Error('新外圈不得越出 04 原格平面及开口');
+    }
+    const next=pavilionElementDraw(src,rest,allocated);
+    const pb=makeBuf(P,gl.ARRAY_BUFFER),ib=makeBuf(F,gl.ELEMENT_ARRAY_BUFFER);allocated.push(pb,ib);
+    if(!pb||!ib||!next.ib||gl.getError()!==gl.NO_ERROR)throw Error('西南格 buffers 未就绪');
+    prepared[d.source.j]=next;prepared.push({...src,pb,ib,count:F.length,center:d.center});gl.deleteBuffer(src.ib);
+    canvas.dataset.hexSouthwestLatticeFinish='ready';canvas.dataset.hexSouthwestLatticeOldFaces=String(row.length);
+    canvas.dataset.hexSouthwestLatticeTriangles=String(F.length/3);
+   }catch(e){for(const b of allocated)gl.deleteBuffer(b);console.warn('保留六角亭西南斜面旧格：'+e.message);}
   }
   for(const [k,v] of kept)gardenIndex.set(k,v);
   draws.push(...prepared);triCount+=prepared.reduce((a,b)=>a+b.count/3,0);

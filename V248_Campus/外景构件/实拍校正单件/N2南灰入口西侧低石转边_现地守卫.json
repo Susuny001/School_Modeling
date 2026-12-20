@@ -1,0 +1,132 @@
+{
+  "name": "N2南灰入口西侧低石转边",
+  "nativeTriangles": 928,
+  "editableParts": 1,
+  "volume": 0.04897628050263153,
+  "newTopSamples": 1925,
+  "buriedGroundContacts": 1925,
+  "originalPavingRetainedSamples": 270,
+  "outerGroundRetainedSamples": 270,
+  "originalPavingRows": [
+    9,
+    10,
+    17,
+    21
+  ],
+  "contactRows": {
+    "north_gray_entry": [
+      8,
+      9,
+      10,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "path_light": [
+      54,
+      55,
+      57,
+      59
+    ],
+    "curb": [
+      927,
+      929
+    ],
+    "ground": [
+      33499,
+      33504
+    ]
+  },
+  "bbox": [
+    [
+      -51.57783737797474,
+      117.75351197173508,
+      0.065
+    ],
+    [
+      -51.290466935179985,
+      122.14370797660311,
+      0.198
+    ]
+  ],
+  "observedRoadCoreMask": false,
+  "coexistingStair": "P57 five-step approach Y≥122.6989 unchanged",
+  "normalizedSignedNeighborhoodV247EqualsV248": true,
+  "guards": [
+    {
+      "mesh": 71,
+      "name": "north_gray_entry",
+      "posSize": 48,
+      "indexSize": 84,
+      "ph": 3122123553,
+      "ih": 111217280
+    },
+    {
+      "mesh": 75,
+      "name": "path_light",
+      "posSize": 1458,
+      "indexSize": 2832,
+      "ph": 1788649080,
+      "ih": 1362418666
+    },
+    {
+      "mesh": 76,
+      "name": "curb",
+      "posSize": 127998,
+      "indexSize": 254112,
+      "ph": 2466215795,
+      "ih": 291196014
+    },
+    {
+      "mesh": 267,
+      "name": "ground",
+      "posSize": 77643,
+      "indexSize": 147657,
+      "ph": 1366529905,
+      "ih": 493844056
+    }
+  ],
+  "survivingContacts": {
+    "north_gray_entry": [
+      8,
+      9,
+      10,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "path_light": [
+      54,
+      55,
+      57,
+      59
+    ],
+    "curb": [
+      927,
+      929
+    ],
+    "ground": [
+      33499,
+      33504
+    ]
+  },
+  "baseGLB": "5af8573876b8ffa314e52f26a6f59d7c95bb8b05ae3e1b1a66c088d3b8c32f1d",
+  "officialBlob": "c2ac1f4af4261782686bc309de53f903829925b2",
+  "deletion": 0
+}

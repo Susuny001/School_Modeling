@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-campus-release="264">
+<html lang="zh-CN" data-campus-release="265">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Campus V264 · 第一人称自由移动</title>
+<title>Campus V265 · 第一人称自由移动</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fb5c1;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;outline:none}.hud{position:fixed;left:14px;top:14px;z-index:5;background:rgba(16,20,23,.86);color:#f7f7f7;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.26);min-width:310px;font-size:13px;line-height:1.5;backdrop-filter:blur(4px)}.title{font-size:15px;font-weight:750;margin-bottom:2px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{opacity:.78}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.22);background:#252c31;color:white;border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:#333d44}.settings{position:fixed;right:14px;top:14px;z-index:8;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:rgba(18,22,26,.95);color:#fff;padding:14px;border:1px solid rgba(255,255,255,.19);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.settings[hidden]{display:none}.settings h2{font-size:17px;margin:0 0 8px}.settingline{display:grid;grid-template-columns:80px 1fr 58px;gap:9px;align-items:center;margin:8px 0}.bindgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.bind{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#20272c;border-radius:8px;padding:6px 8px}.bind button{min-width:82px}.overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.16);color:#fff;text-align:center}.overlay[hidden]{display:none}.enter{background:rgba(14,18,21,.88);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 22px;box-shadow:0 10px 32px rgba(0,0,0,.35);max-width:430px}.enter strong{display:block;font-size:21px;margin-bottom:7px}.enter small{display:block;opacity:.82;line-height:1.55}.reticle{position:fixed;z-index:4;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.reticle:before,.reticle:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.reticle:before{left:8px;top:2px;width:2px;height:14px}.reticle:after{left:2px;top:8px;width:14px;height:2px}.error{color:#ffb7b7}.ok{color:#c7f3c4}
 </style>
@@ -85,7 +85,7 @@ body.touch-device .reticle{display:none!important}
 <div class="reticle" id="reticle"></div>
 <div class="hud" id="hud">
   <div class="hudHead">
-    <div class="title">Campus V264 · 第一人称自由移动</div>
+    <div class="title">Campus V265 · 第一人称自由移动</div>
     <button id="hudToggle" type="button" aria-expanded="true">信息 ▾</button>
   </div>
   <div class="hudContent" id="hudContent">
@@ -3602,11 +3602,11 @@ function v258OpaqueRoofEdge(){
  }catch(e){console.warn('保留科学楼原檐下重叠面：'+e.message);return null;}
 }
 const v258Edge=v258OpaqueRoofEdge();
-let v246TrainingLineDraw=null;
+let v246TrainingLineDraw=null;let v265OuterTrackDraw=null;
 const v256NorthOldDraws=new Map();let v256NorthWestTrainingSeal=null;
 for(const mesh of json.meshes||[])for(const q of mesh.primitives||[]){if(roofActive&&roofMaterials.has(mesh.name))continue;if(canopySurfaceActive&&canopyOldNames.has(mesh.name))continue;const edge=mesh.name==='roof'?v258Edge:null,P=edge?.P??accessor(q.attributes.POSITION),I=edge?.I??(sourceFacadeIndices.has(mesh.name)?sourceFacadeIndices.get(mesh.name):gardenArtActive&&gardenIndex.has(mesh.name)?gardenIndex.get(mesh.name):foodhallFitActive&&foodhallIndex.has(mesh.name)?foodhallIndex.get(mesh.name):q.indices!==undefined?accessor(q.indices):null);let col=[.8,.8,.8,1],metallic=0.0,roughness=.72;if(q.material!==undefined){const m=json.materials[q.material],pm=m&&m.pbrMetallicRoughness,f=pm&&pm.baseColorFactor;if(f)col=f;if(json.asset&&json.asset.extras&&json.asset.extras.campus_color_encoding==='LINEAR_GLTFFACTORS_V143')col=col.map((v,i)=>i===3?v:(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055));if(pm&&Number.isFinite(pm.metallicFactor))metallic=pm.metallicFactor;if(pm&&Number.isFinite(pm.roughnessFactor))roughness=pm.roughnessFactor;const tr=m&&m.extensions&&m.extensions.KHR_materials_transmission;if(tr){col=col.slice();col[3]=Math.max(.08,1-.85*tr.transmissionFactor)}}const smooth=q.material!==undefined&&json.materials[q.material].extras?.campus_smooth_shading===true;const dormPanel=json.asset?.extras?.native_scene_version===180&&mesh.name==='V177_dorm_gray_coat';
 if(dormPanel)canvas.dataset.dormPanelFinish='ready';
-const draw={v252PaintBuf:v252QuietTrackPaint(mesh,q,P,I),dormPanel,v250InnerGrayStone:v250InnerGrayStoneOK&&(mesh.name==='plaza_red'||mesh.name==='plaza_light'),nb:smooth?makeBuf(smoothNormals(P,I),gl.ARRAY_BUFFER):null,pb:makeBuf(P,gl.ARRAY_BUFFER),ib:null,count:I?I.length:P.length/3,itype:I instanceof Uint32Array?gl.UNSIGNED_INT:I instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_BYTE,col,metallic,roughness,transparent:col[3]<.99,center:(json.accessors[q.attributes.POSITION].min||[0,0,0]).map((v,i)=>(v+(json.accessors[q.attributes.POSITION].max||[0,0,0])[i])/2)};if(!splitCampusFinish(mesh.name,P,I,draw)){draw.ib=I?makeBuf(I,gl.ELEMENT_ARRAY_BUFFER):null;draws.push(draw);if(I&&['green_metal','red2','glass'].includes(mesh.name))v256NorthOldDraws.set(mesh.name,{draw,I,P});if(mesh.name==='court_line')v246TrainingLineDraw={I,draw};if(I&&['brick3','tree_leaf2'].includes(mesh.name))v243F2PlantOldDraws.set(mesh.name,{draw,I});}triCount+=Math.floor((I?I.length:P.length/3)/3)}
+const draw={v252PaintBuf:v252QuietTrackPaint(mesh,q,P,I),dormPanel,v250InnerGrayStone:v250InnerGrayStoneOK&&(mesh.name==='plaza_red'||mesh.name==='plaza_light'),nb:smooth?makeBuf(smoothNormals(P,I),gl.ARRAY_BUFFER):null,pb:makeBuf(P,gl.ARRAY_BUFFER),ib:null,count:I?I.length:P.length/3,itype:I instanceof Uint32Array?gl.UNSIGNED_INT:I instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_BYTE,col,metallic,roughness,transparent:col[3]<.99,center:(json.accessors[q.attributes.POSITION].min||[0,0,0]).map((v,i)=>(v+(json.accessors[q.attributes.POSITION].max||[0,0,0])[i])/2)};if(!splitCampusFinish(mesh.name,P,I,draw)){draw.ib=I?makeBuf(I,gl.ELEMENT_ARRAY_BUFFER):null;draws.push(draw);if(I&&['green_metal','red2','glass'].includes(mesh.name))v256NorthOldDraws.set(mesh.name,{draw,I,P});if(mesh.name==='court_line')v246TrainingLineDraw={I,draw};if(mesh.name==='track'&&I)v265OuterTrackDraw={I,P,draw};if(I&&['brick3','tree_leaf2'].includes(mesh.name))v243F2PlantOldDraws.set(mesh.name,{draw,I});}triCount+=Math.floor((I?I.length:P.length/3)/3)}
 
 
 // One independently checked decorative border on the unchanged F2 court paving.
@@ -4279,6 +4279,55 @@ if(json.asset?.extras?.native_scene_version===180){
 }
 
 if(finishFaces.labFanBlueRoof===118){canvas.dataset.labFanRoofMutedBlueFinish='ready';canvas.dataset.labFanRoofMutedBlueFaces='118';}
+
+// The outer slab splice is independent of V263 paint; both use the original signed GLB.
+if(json.asset?.extras?.native_scene_version===180){
+ const d={"redMesh":{"name":"track","n":2586,"ni":5172,"ph":4247359348,"ih":2594228169},"apron":{"name":"track_apron","n":120,"ni":228,"ph":465597938,"ih":2695000228},"ground":{"name":"ground","n":77643,"ni":147657,"ph":1366529905,"ih":493844056},"red":{"baseColorFactor":[0.2158605009317398,0.03688944876194,0.0423114113509655,1],"metallicFactor":0,"roughnessFactor":0.7400000095367432},"green":{"baseColorFactor":[0.03560131415724754,0.1384316086769104,0.09758734703063965,1],"metallicFactor":0,"roughnessFactor":0.7400000095367432},"vertices":[[295,64.69999694824219,247.08172607421875,0.11999998986721039,247.35179138183594],[296,64.69999694824219,247.0,0.11999998986721039,247.27273559570312],[297,64.69999694824219,247.0,0.020961537957191467,247.27273559570312],[300,64.69999694824219,247.0,0.019999999552965164,247.27273559570312],[301,64.69999694824219,247.08172607421875,0.019999999552965164,247.35179138183594],[308,64.88182067871094,247.0,0.019999999552965164,247.3126220703125],[309,64.88182067871094,247.0,0.11999998986721039,247.3126220703125],[314,65.10787963867188,247.0203399658203,0.11999998986721039,247.36573791503906],[317,65.10787963867188,247.0203399658203,0.019999999552965164,247.36573791503906],[318,65.33369445800781,247.08135986328125,0.019999999552965164,247.4226531982422],[319,65.33369445800781,247.08135986328125,0.11999998986721039,247.4226531982422],[322,65.55902862548828,247.1829833984375,0.019999999552965164,247.48321533203125],[323,65.55902862548828,247.1829833984375,0.11999998986721039,247.48321533203125],[326,65.78363800048828,247.32508850097656,0.019999999552965164,247.54727172851562],[327,65.78363800048828,247.32508850097656,0.11999998986721039,247.54727172851562],[335,65.9000015258789,247.42002868652344,0.11999998986721039,247.58189392089844],[336,65.9000015258789,247.42002868652344,0.06796851754188538,247.58189392089844],[337,65.9000015258789,247.42002868652344,0.019999999552965164,247.58189392089844],[338,66.01978302001953,247.50755310058594,0.019999999552965164,247.6185302734375],[341,66.01978302001953,247.50755310058594,0.11999998986721039,247.6185302734375],[342,66.26814270019531,247.73016357421875,0.019999999552965164,247.69769287109375],[343,66.26814270019531,247.73016357421875,0.11999998986721039,247.69769287109375],[346,66.514892578125,247.99267578125,0.019999999552965164,247.78054809570312],[347,66.514892578125,247.99267578125,0.11999998986721039,247.78054809570312],[350,66.75975799560547,248.29481506347656,0.019999999552965164,247.86683654785156],[351,66.75975799560547,248.29481506347656,0.11999998986721039,247.86683654785156],[352,67.00249481201172,248.63626098632812,0.019999999552965164,247.956298828125],[353,67.00249481201172,248.63626098632812,0.11999998986721039,247.956298828125],[358,67.24283599853516,249.01666259765625,0.019999999552965164,248.0486297607422],[359,67.24283599853516,249.01666259765625,0.11999998986721039,248.0486297607422],[364,67.25,249.029296875,0.019999999552965164,248.0514373779297],[365,67.25,249.029296875,0.11698485910892487,248.0514373779297],[366,68.385498046875,249.43557739257812,0.019999999552965164,248.536376953125],[372,67.25,249.029296875,0.11999998986721039,248.0514373779297],[373,68.385498046875,249.43557739257812,0.11999998986721039,248.536376953125],[374,69.5419692993164,249.892578125,0.019999999552965164,249.10565185546875],[381,70.68286895751953,250.38717651367188,0.019999999552965164,249.7333221435547],[388,69.5419692993164,249.892578125,0.11999998986721039,249.10565185546875],[389,70.68286895751953,250.38717651367188,0.11999998986721039,249.7333221435547],[390,71.80696868896484,250.91883850097656,0.11999998986721039,250.40768432617188],[393,71.80696868896484,250.91883850097656,0.019999999552965164,250.40768432617188],[394,72.91307830810547,251.48699951171875,0.019999999552965164,251.11758422851562],[395,72.91307830810547,251.48699951171875,0.11999998986721039,251.11758422851562],[398,74.0,252.09103393554688,0.019999999552965164,251.85244750976562],[399,74.0,252.09103393554688,0.11999998986721039,251.85244750976562],[402,75.06658172607422,252.73031616210938,0.019999999552965164,252.60243225097656],[403,75.06658172607422,252.73031616210938,0.11999998986721039,252.60243225097656],[404,76.1116714477539,253.40415954589844,0.019999999552965164,253.3583526611328],[405,76.1116714477539,253.40415954589844,0.11999998986721039,253.3583526611328]],"rows":[580,581,582,583,584,588,589,590,591,598,603,604,605,606,607,608,609,610,611,615,616,619,620,621,624,625,626,627,628,629,630,631,632,635,636,637,638,639,640,643,644,645,646,647,648,651,652,658,659,660,661,662,663,664,665,666,667,671,672,673,674,675,676,677,678,679,680,683,684,685,686,687,688,691,692,693,694,695,696,697,698,699,700,703,705,707,708,709,710,711,712,715,716,718,719,720,721,722,723,724,731,732,733,734,735,736,737,738,739,740,742,750,751,752,762,763,764,765,766,767,768,769,770,771,772,773,776,777,778,779,780,781,782,783,784,787,788,789,790,791,792,795,796,797,798,799,800,801,802,803,804,807,809,811,812,813,814,815],"seal":3394868520},base=v265OuterTrackDraw;let pb=null,nb=null;
+ try{
+  const fp=a=>{let h=2166136261;for(const b of new Uint8Array(a.buffer,a.byteOffset,a.byteLength))h=Math.imul(h^b,16777619)>>>0;return h;};
+  const eq=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,k)=>v===b[k]);
+  const source=(g,mat)=>{
+   const m=(json.meshes||[]).filter(v=>v.name===g.name);
+   if(m.length!==1||m[0].primitives?.length!==1)throw Error('原红面或旧承托缺失');
+   const q=m[0].primitives[0],P=accessor(q.attributes.POSITION),I=new Uint32Array(accessor(q.indices)),p=json.materials[q.material]?.pbrMetallicRoughness;
+   if(P.length!==g.n||I.length!==g.ni||fp(P)!==g.ph||fp(I)!==g.ih||!p||
+       (mat&&(!eq(p.baseColorFactor,mat.baseColorFactor)||p.roughnessFactor!==mat.roughnessFactor||p.metallicFactor!==mat.metallicFactor)))
+    throw Error('原红面或承托已变化');
+   return {P,I};
+  };
+  if(!base||!draws.includes(base.draw)||base.draw.count!==base.I.length||base.draw.transparent||
+     sourceFacadeIndices.has('track')||canvas.dataset.mainTrackEastPaintJoinFinish!=='ready'||
+     canvas.dataset.mainTrackEastPaintJoinTracks!=='5'||canvas.dataset.mainTrackEastPaintJoinFaces!=='1704'||
+     canvas.dataset.sportSoutheastGreenParts!=='2'||
+     d.redMesh.name!=='track'||d.apron.name!=='track_apron'||d.ground.name!=='ground'||d.vertices.length!==49||d.rows.length!==158)
+   throw Error('原红色带或既有分道线未就绪');
+  const before=source(d.redMesh,d.red);source(d.apron,d.green);source(d.ground,null);
+  if(fp(new Uint32Array(base.I))!==d.redMesh.ih||fp(base.P)!==d.redMesh.ph)
+   throw Error('原红色绘制批已变');
+  const P=new Float32Array(before.P),I=before.I,mask=new Uint8Array(P.length/3);
+  for(const v of d.vertices){
+   const [i,x,y,z,after]=v;
+   if(!Number.isInteger(i)||i<0||i>=mask.length||mask[i]||x<=62.2000007||x>=77.134156||
+      y<247||y>256||z<.019999||z>.120001||!Number.isFinite(after)||Math.abs(after-y)>1.00||
+      P[3*i]!==x||P[3*i+1]!==y||P[3*i+2]!==z)
+    throw Error('新红边离开核过的原位范围');
+   P[3*i+1]=after;mask[i]=1;
+  }
+  if(fp(P)!==d.seal)throw Error('原红面边缘顶点签名不符');
+  const touched=[];for(let i=0;i<I.length;i+=3)
+   if(mask[I[i]]||mask[I[i+1]]||mask[I[i+2]])touched.push(i/3);
+  if(!eq(touched,d.rows))throw Error('新红边占用了其他面');
+  pb=makeBuf(P,gl.ARRAY_BUFFER);if(base.draw.nb)nb=makeBuf(smoothNormals(P,base.I),gl.ARRAY_BUFFER);
+  if(!pb||gl.getError()!==gl.NO_ERROR)throw Error('新红边缓冲无效');
+  const p0=base.draw.pb,n0=base.draw.nb;
+  base.draw.pb=pb;if(n0)base.draw.nb=nb;
+  if(!draws.some(k=>k.pb===p0))gl.deleteBuffer(p0);
+  if(n0&&!draws.some(k=>k.nb===n0))gl.deleteBuffer(n0);
+  canvas.dataset.mainTrackEastOuterSlabFinish='ready';
+  canvas.dataset.mainTrackEastOuterSlabFaces='158';
+ }catch(e){if(pb)gl.deleteBuffer(pb);if(nb)gl.deleteBuffer(nb);console.warn('保留原跑道外缘：'+e.message);}
+}
+
 // GPU buffers own their uploaded data; discard the CPU decode copies.
 adminLegacyGableParts.length=0;decodedViews.length=0;bin=null;json=null;
 loadEl.textContent='正在显示校园…';

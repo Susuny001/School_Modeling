@@ -1,0 +1,218 @@
+{
+  "release": "V246",
+  "official_html_git_blob": "d5015b6940520b81abd94fb72e1276a1ec431de9",
+  "official_html_sha256": "ff53cacab72888d8be42479c0fdcf673bf2e39628883dbf1f19c793dc3be6dba",
+  "official_base_glb_sha256": "5af8573876b8ffa314e52f26a6f59d7c95bb8b05ae3e1b1a66c088d3b8c32f1d",
+  "action": "omit_only_the_exact_signed_optional_component_without_touching_official_original_source_faces",
+  "exact_optional": {
+    "flag": "westGardenRedPedestalStatueFinish",
+    "count_field": "westGardenRedPedestalStatueParts",
+    "parts": 5,
+    "new_triangles": 764,
+    "removed_raw_source_faces": 0,
+    "payload_uncompressed_bytes": 9288,
+    "payload_sha256": "12ce9b31046d0d3ed3f972729a638596bb3629dbb7d81dc6c94b81e884c6593d",
+    "payload_fnv1a32": 3545547654,
+    "grass_is_existing_support_only": {
+      "name": "grass",
+      "n": 2340,
+      "ni": 4608,
+      "ph": 3291910762,
+      "ih": 2906715697
+    },
+    "world_bounds": [
+      [
+        -60.2400016784668,
+        -35.1349983215332,
+        0.09700000286102295
+      ],
+      [
+        -58.86000061035156,
+        -33.78499984741211,
+        3.3919999599456787
+      ]
+    ],
+    "native_git_blob": "8a73e4fa1a307141358312cf02322ceea57cf60f",
+    "native_release_relative_path": "外景构件/西园红台立像_原位.blend",
+    "batch_world_bounds": [
+      {
+        "position_offset": 0,
+        "index_offset": 576,
+        "vertices": 48,
+        "triangles": 92,
+        "world_bounds": [
+          [
+            -60.2400016784668,
+            -35.1349983215332,
+            0.09700000286102295
+          ],
+          [
+            -58.86000061035156,
+            -33.78499984741211,
+            0.9649999737739563
+          ]
+        ]
+      },
+      {
+        "position_offset": 1128,
+        "index_offset": 1512,
+        "vertices": 32,
+        "triangles": 60,
+        "world_bounds": [
+          [
+            -60.22600173950195,
+            -35.1150016784668,
+            0.9610000252723694
+          ],
+          [
+            -58.874000549316406,
+            -33.80500030517578,
+            1.059999942779541
+          ]
+        ]
+      },
+      {
+        "position_offset": 1872,
+        "index_offset": 2160,
+        "vertices": 24,
+        "triangles": 44,
+        "world_bounds": [
+          [
+            -59.965999603271484,
+            -34.803001403808594,
+            1.0570000410079956
+          ],
+          [
+            -59.13399887084961,
+            -34.117000579833984,
+            1.1239999532699585
+          ]
+        ]
+      },
+      {
+        "position_offset": 2424,
+        "index_offset": 4728,
+        "vertices": 192,
+        "triangles": 380,
+        "world_bounds": [
+          [
+            -59.92232131958008,
+            -34.73268508911133,
+            1.1169999837875366
+          ],
+          [
+            -59.17642593383789,
+            -34.184261322021484,
+            3.0420000553131104
+          ]
+        ]
+      },
+      {
+        "position_offset": 7008,
+        "index_offset": 8160,
+        "vertices": 96,
+        "triangles": 188,
+        "world_bounds": [
+          [
+            -59.70382308959961,
+            -34.583168029785156,
+            3.0350000858306885
+          ],
+          [
+            -59.4201774597168,
+            -34.32783126831055,
+            3.3919999599456787
+          ]
+        ]
+      }
+    ]
+  },
+  "keep": {
+    "original_native_statue": [
+      {
+        "name": "V177_Confucius_red_stone",
+        "triangles": 24,
+        "world_bounds": [
+          [
+            -12.378890037536621,
+            54.447662353515625,
+            0.07800000160932541
+          ],
+          [
+            -9.821110725402832,
+            56.75233459472656,
+            1.1980000734329224
+          ]
+        ]
+      },
+      {
+        "name": "V177_Confucius_stone_coping",
+        "triangles": 12,
+        "world_bounds": [
+          [
+            -12.307604789733887,
+            54.49947738647461,
+            1.1979999542236328
+          ],
+          [
+            -9.892395973205566,
+            56.70051956176758,
+            1.3079999685287476
+          ]
+        ]
+      },
+      {
+        "name": "V177_Confucius_recess",
+        "triangles": 3804,
+        "world_bounds": [
+          [
+            -12.225878715515137,
+            54.56855010986328,
+            0.492000013589859
+          ],
+          [
+            -9.974122047424316,
+            56.631446838378906,
+            5.018000602722168
+          ]
+        ]
+      },
+      {
+        "name": "V177_Confucius_cast_bronze",
+        "triangles": 14126,
+        "world_bounds": [
+          [
+            -11.924120903015137,
+            54.94742965698242,
+            1.3079999685287476
+          ],
+          [
+            -10.262929916381836,
+            56.169803619384766,
+            4.994111061096191
+          ]
+        ]
+      },
+      {
+        "name": "V177_Confucius_relief",
+        "triangles": 12892,
+        "world_bounds": [
+          [
+            -11.530350685119629,
+            54.94502258300781,
+            1.4789999723434448
+          ],
+          [
+            -10.65925407409668,
+            55.592796325683594,
+            4.930356979370117
+          ]
+        ]
+      }
+    ],
+    "original_ground_faces": "all; no base ground mask",
+    "basketball": "westFirstTrainingOutlineFinish",
+    "other_additions": "all 82 unchanged v245 additions and any official draw groups except the exact component above"
+  },
+  "policy": "Correction receipt only; do not edit official V246 artifacts from AC. Later release with this component absent/correctly replaced should not be patched by this guard."
+}

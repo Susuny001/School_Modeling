@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-campus-release="262">
+<html lang="zh-CN" data-campus-release="263">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Campus V262 · 第一人称自由移动</title>
+<title>Campus V263 · 第一人称自由移动</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fb5c1;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;outline:none}.hud{position:fixed;left:14px;top:14px;z-index:5;background:rgba(16,20,23,.86);color:#f7f7f7;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.26);min-width:310px;font-size:13px;line-height:1.5;backdrop-filter:blur(4px)}.title{font-size:15px;font-weight:750;margin-bottom:2px}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.muted{opacity:.78}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.22);background:#252c31;color:white;border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:#333d44}.settings{position:fixed;right:14px;top:14px;z-index:8;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:rgba(18,22,26,.95);color:#fff;padding:14px;border:1px solid rgba(255,255,255,.19);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.settings[hidden]{display:none}.settings h2{font-size:17px;margin:0 0 8px}.settingline{display:grid;grid-template-columns:80px 1fr 58px;gap:9px;align-items:center;margin:8px 0}.bindgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.bind{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#20272c;border-radius:8px;padding:6px 8px}.bind button{min-width:82px}.overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.16);color:#fff;text-align:center}.overlay[hidden]{display:none}.enter{background:rgba(14,18,21,.88);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 22px;box-shadow:0 10px 32px rgba(0,0,0,.35);max-width:430px}.enter strong{display:block;font-size:21px;margin-bottom:7px}.enter small{display:block;opacity:.82;line-height:1.55}.reticle{position:fixed;z-index:4;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.reticle:before,.reticle:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}.reticle:before{left:8px;top:2px;width:2px;height:14px}.reticle:after{left:2px;top:8px;width:14px;height:2px}.error{color:#ffb7b7}.ok{color:#c7f3c4}
 </style>
@@ -85,7 +85,7 @@ body.touch-device .reticle{display:none!important}
 <div class="reticle" id="reticle"></div>
 <div class="hud" id="hud">
   <div class="hudHead">
-    <div class="title">Campus V262 · 第一人称自由移动</div>
+    <div class="title">Campus V263 · 第一人称自由移动</div>
     <button id="hudToggle" type="button" aria-expanded="true">信息 ▾</button>
   </div>
   <div class="hudContent" id="hudContent">
@@ -4186,6 +4186,66 @@ if(json.asset?.extras?.native_scene_version===180){
   canvas.dataset.northWestTwoTwinHoopsPanes='4';
  }catch(e){for(const b of buffers)gl.deleteBuffer(b);console.warn('保留北排西二原两座篮架：'+e.message);}
 }
+
+// Local reshape of the running-lane paint, holding its original paving and end levels.
+if(json.asset?.extras?.native_scene_version===180){
+ const d={"g":{"name":"court_line","n":37962,"ni":73692,"ph":1631848800,"ih":3435922655},"f":{"name":"track","n":2586,"ni":5172,"ph":4247359348,"ih":2594228169},"mat":{"baseColorFactor":[0.7605245113372803,0.7529422044754028,0.6444796919822693,1],"metallicFactor":0,"roughnessFactor":0.7400000095367432},"floor":{"baseColorFactor":[0.2158605009317398,0.03688944876194,0.0423114113509655,1],"metallicFactor":0,"roughnessFactor":0.7400000095367432},"faces":1704,"verts":822,"ve":[150,156,162,174,180],"fe":[312,324,336,360,372],"result":2520130763,"hash":2027974382,"packed":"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"},curr=v246TrainingLineDraw;let pb=null,nb=null;
+ try{
+  const run=12068,block=2456;
+  if(!curr||!draws.includes(curr.draw)||curr.I!==sourceFacadeIndices.get('court_line')||
+     !curr.draw.v252PaintBuf||curr.draw.count!==curr.I.length||curr.draw.itype!==gl.UNSIGNED_INT||
+     canvas.dataset.mainTrackFadedLanePaintFaces!=='12280'||canvas.dataset.sportMainConcreteFaces!=='30'||
+     canvas.dataset.northWestTwoCourtNewPaintFaces!=='1004')
+   throw Error('旧分道漆或球坪原白线未就绪');
+  const seal=a=>{let h=2166136261;for(const b of new Uint8Array(a.buffer,a.byteOffset,a.byteLength))h=Math.imul(h^b,16777619)>>>0;return h;};
+  const eq=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>v===b[i]);
+  const source=(g,ref)=>{
+   const m=(json.meshes||[]).filter(q=>q.name===g.name);
+   if(m.length!==1||m[0].primitives?.length!==1)throw Error('原分道线或红铺网格缺失');
+   const q=m[0].primitives[0],P=accessor(q.attributes.POSITION),I=new Uint32Array(accessor(q.indices)),a=json.materials[q.material]?.pbrMetallicRoughness;
+   if(!eq(a?.baseColorFactor,ref.baseColorFactor)||a.roughnessFactor!==ref.roughnessFactor||a.metallicFactor!==ref.metallicFactor||
+     P.length!==g.n||I.length!==g.ni||seal(P)!==g.ph||seal(I)!==g.ih)
+    throw Error('原运动漆或原红铺变了');
+   return {P,I};
+  };
+  if(d.g.name!=='court_line'||d.f.name!=='track'||d.faces!==1704||d.verts!==822||d.ve.length!==5||d.fe.length!==5)
+    throw Error('原五条分道线确认范围不符');
+  const mark=source(d.g,d.mat);source(d.f,d.floor);
+  const raw=await new Response(new Blob([Uint8Array.from(atob(d.packed),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if(raw.byteLength!==8*d.verts||seal(new Uint8Array(raw))!==d.hash)throw Error('局部弧线原位数据未通过核验');
+  const u=new DataView(raw), P=new Float32Array(mark.P), tag=new Uint8Array(P.length/3),counts=[0,0,0,0,0];
+  for(let i=0;i<raw.byteLength;i+=8){
+   const id=u.getUint16(i,true),k=u.getUint8(i+2),y=u.getFloat32(i+4,true);
+   if(tag[id]||id>=tag.length||k>=5||u.getUint8(i+3)!==0||!Number.isFinite(y)||
+     P[3*id]<=62.2000007||P[3*id]>=78||P[3*id+1]<248.3||P[3*id+1]>264.6||
+     P[3*id+2]<.1449||P[3*id+2]>.1701||Math.abs(y-P[3*id+1])>1.37)
+    throw Error('新分道线越过原修订区');
+   P[3*id+1]=y;tag[id]=k+1;counts[k]++;
+  }
+  if(!eq(counts,d.ve)||seal(P)!==d.result)throw Error('新分道线顶点编号不符');
+  const kept=new Set(Array.from({length:curr.I.length/3},(_,i)=>curr.I.subarray(i*3,i*3+3).join(',')));
+  const faces=[0,0,0,0,0];
+  for(let i=0;i<mark.I.length;i+=3){
+   const a=mark.I.subarray(i,i+3),v=[...new Set(Array.from(a,j=>tag[j]).filter(Boolean))];
+   if(!v.length)continue;
+   const k=v[0]-1,r=i/3;
+   if(v.length!==1||r<run+k*block||r>=run+(k+1)*block||!kept.has(a.join(',')))
+    throw Error('不要从其他运动标线共用或改动原面');
+   faces[k]++;
+  }
+  if(!eq(faces,d.fe))throw Error('五条原漆面未完整保持');
+  pb=makeBuf(P,gl.ARRAY_BUFFER);if(curr.draw.nb)nb=makeBuf(smoothNormals(P,curr.I),gl.ARRAY_BUFFER);
+  if(!pb||gl.getError()!==gl.NO_ERROR)throw Error('局部新漆线未载入');
+  const before=curr.draw.pb, normal=curr.draw.nb;
+  curr.draw.pb=pb;if(normal)curr.draw.nb=nb;
+  if(!draws.some(k=>k.pb===before))gl.deleteBuffer(before);
+  if(normal&&!draws.some(k=>k.nb===normal))gl.deleteBuffer(normal);
+  canvas.dataset.mainTrackEastPaintJoinFinish='ready';
+  canvas.dataset.mainTrackEastPaintJoinTracks='5';
+  canvas.dataset.mainTrackEastPaintJoinFaces=String(d.faces);
+ }catch(e){if(pb)gl.deleteBuffer(pb);if(nb)gl.deleteBuffer(nb);console.warn('保留红跑道原弯段分道漆：'+e.message);}
+}
+
 // GPU buffers own their uploaded data; discard the CPU decode copies.
 adminLegacyGableParts.length=0;decodedViews.length=0;bin=null;json=null;
 loadEl.textContent='正在显示校园…';

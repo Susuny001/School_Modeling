@@ -1,0 +1,35 @@
+{
+  "records": [
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "candidate_pairs": 72,
+      "physically_checked_points": 144,
+      "max_distance_on_unchanged_old_gray_wall_m": 1.9073486328125e-06
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "candidate_pairs": 62,
+      "physically_checked_points": 124,
+      "max_distance_on_unchanged_old_gray_wall_m": 3.24249267578125e-05
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "candidate_pairs": 54,
+      "physically_checked_points": 109,
+      "max_distance_on_unchanged_old_gray_wall_m": 0.0
+    }
+  ],
+  "exact_zero_thickness_original_panel": [
+    "F2东翼 · 原立面缝裁到真实凹口边"
+  ],
+  "empty_empirical_bvh_pairs": 0
+}

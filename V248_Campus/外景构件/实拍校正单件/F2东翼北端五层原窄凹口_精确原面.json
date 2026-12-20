@@ -1,0 +1,461 @@
+{
+  "version": "V248",
+  "sha256": "8c43226cc323330fef8b62f44331b4af8b5ba5e30f9fe04daef241763ae3aa52",
+  "asset_sha256": "40eaa82f5d0b0205d41ca4bb0709556973037b5276edc9bbd7652ab346c645b3",
+  "mask": {
+    "V177_dorm_aluminium": [
+      48732,
+      48733,
+      48734,
+      48735,
+      48736,
+      48737,
+      48738,
+      48739,
+      48740,
+      48741,
+      48742,
+      48743,
+      48744,
+      48745,
+      48746,
+      48747,
+      48748,
+      48749,
+      48750,
+      48751,
+      48752,
+      48753,
+      48754,
+      48755,
+      48756,
+      48757,
+      48758,
+      48759,
+      48760,
+      48761,
+      48762,
+      48763,
+      48764,
+      48765,
+      48766,
+      48767,
+      48768,
+      48769,
+      48770,
+      48771,
+      48772,
+      48773,
+      48774,
+      48775,
+      48776,
+      48777,
+      48778,
+      48779,
+      48780,
+      48781,
+      48782,
+      48783,
+      48784,
+      48785,
+      48786,
+      48787,
+      48788,
+      48789,
+      48790,
+      48791,
+      48792,
+      48793,
+      48794,
+      48795,
+      48796,
+      48797,
+      48798,
+      48799,
+      48800,
+      48801,
+      48802,
+      48803
+    ],
+    "V177_dorm_glass": [
+      7056,
+      7057,
+      7058,
+      7059,
+      7060,
+      7061,
+      7062,
+      7063,
+      7064,
+      7065,
+      7066,
+      7067
+    ]
+  },
+  "native": {
+    "F2_rear_terminal_side7_L5_bay0_vertical_2": {
+      "V177_dorm_aluminium": {
+        "rows": [
+          48756,
+          48766,
+          48762,
+          48760,
+          48765,
+          48763,
+          48759,
+          48758,
+          48761,
+          48757,
+          48767,
+          48764
+        ],
+        "native_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "max_world_delta": 0
+      }
+    },
+    "F2_rear_terminal_side7_L5_bay0_vertical_1": {
+      "V177_dorm_aluminium": {
+        "rows": [
+          48744,
+          48754,
+          48750,
+          48748,
+          48753,
+          48751,
+          48747,
+          48746,
+          48749,
+          48745,
+          48755,
+          48752
+        ],
+        "native_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "max_world_delta": 0
+      }
+    },
+    "F2_rear_terminal_side7_L5_bay0_vertical_0": {
+      "V177_dorm_aluminium": {
+        "rows": [
+          48732,
+          48742,
+          48738,
+          48736,
+          48741,
+          48739,
+          48735,
+          48734,
+          48737,
+          48733,
+          48743,
+          48740
+        ],
+        "native_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "max_world_delta": 0
+      }
+    },
+    "F2_rear_terminal_side7_L5_bay0_horizontal_2": {
+      "V177_dorm_aluminium": {
+        "rows": [
+          48792,
+          48802,
+          48798,
+          48796,
+          48801,
+          48799,
+          48795,
+          48794,
+          48797,
+          48793,
+          48803,
+          48800
+        ],
+        "native_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "max_world_delta": 0
+      }
+    },
+    "F2_rear_terminal_side7_L5_bay0_horizontal_1": {
+      "V177_dorm_aluminium": {
+        "rows": [
+          48780,
+          48790,
+          48786,
+          48784,
+          48789,
+          48787,
+          48783,
+          48782,
+          48785,
+          48781,
+          48791,
+          48788
+        ],
+        "native_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "max_world_delta": 0
+      }
+    },
+    "F2_rear_terminal_side7_L5_bay0_horizontal_0": {
+      "V177_dorm_aluminium": {
+        "rows": [
+          48768,
+          48778,
+          48774,
+          48772,
+          48777,
+          48775,
+          48771,
+          48770,
+          48773,
+          48769,
+          48779,
+          48776
+        ],
+        "native_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "max_world_delta": 0
+      }
+    },
+    "F2_rear_terminal_side7_L5_bay0_glass": {
+      "V177_dorm_glass": {
+        "rows": [
+          7056,
+          7066,
+          7062,
+          7060,
+          7065,
+          7063,
+          7059,
+          7058,
+          7061,
+          7057,
+          7067,
+          7064
+        ],
+        "native_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "max_world_delta": 0
+      }
+    }
+  },
+  "guards": {
+    "V177_dorm_aluminium": {
+      "n": 65448,
+      "ni": 294516
+    },
+    "V177_dorm_glass": {
+      "n": 12480,
+      "ni": 56160
+    }
+  },
+  "opening_exact_yz": [
+    96.78173828125,
+    98.18173217773438,
+    14.569999694824219,
+    16.5
+  ],
+  "x_translation": -0.54,
+  "unchanged_frame_orientation_projected_yz": {
+    "F2_rear_terminal_side7_L5_bay0_vertical_2": true,
+    "F2_rear_terminal_side7_L5_bay0_vertical_1": true,
+    "F2_rear_terminal_side7_L5_bay0_vertical_0": true,
+    "F2_rear_terminal_side7_L5_bay0_horizontal_2": true,
+    "F2_rear_terminal_side7_L5_bay0_horizontal_1": true,
+    "F2_rear_terminal_side7_L5_bay0_horizontal_0": true,
+    "F2_rear_terminal_side7_L5_bay0_glass": true
+  },
+  "rays": {
+    "old_pane_and_trim_exact_half_meter_recess": 2784,
+    "independent_glass_under_exact_original_frame": 576,
+    "sample_hits_original_frame_on_glass_edge": 24,
+    "untargeted_surfaces_exact_same_depth": 14009
+  },
+  "contacts": {
+    "F2 五层原窄口 · 南侧暗返": [
+      [
+        "V177_dorm_gray_coat",
+        14643
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14647
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14649
+      ]
+    ],
+    "F2 五层原窄口 · 北侧暗返": [
+      [
+        "V177_dorm_gray_coat",
+        14625
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14626
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14627
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14628
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14629
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14634
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14644
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14646
+      ]
+    ],
+    "F2 五层原窄口 · 原口底后沿": [
+      [
+        "V177_dorm_gray_coat",
+        14625
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14643
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14644
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14646
+      ]
+    ],
+    "F2 五层原窄口 · 原口顶后沿": [
+      [
+        "V177_dorm_gray_coat",
+        14634
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14636
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14645
+      ],
+      [
+        "V177_dorm_gray_coat",
+        14648
+      ]
+    ]
+  },
+  "three_previous_wide_solutions_checked": true,
+  "runtime_v248_base_source_fingerprints": {
+    "V177_dorm_glass": {
+      "positions": 3750299009,
+      "indices": 539444041,
+      "n": 37440,
+      "ni": 56160
+    },
+    "V177_dorm_aluminium": {
+      "positions": 2590015933,
+      "indices": 2728569949,
+      "n": 196344,
+      "ni": 294516
+    }
+  }
+}

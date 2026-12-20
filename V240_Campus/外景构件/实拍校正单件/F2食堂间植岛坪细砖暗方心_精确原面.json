@@ -1,0 +1,116 @@
+{
+  "schema": "AC exact original F2 dining garden apron three paved faces 1",
+  "version": "V240",
+  "web_file_sha256": "cf25fe424b6e834e0cc2358193777aa716bc8c9a1f1b73a752a09bd44a78384e",
+  "native_exact_object": "GroundSurface_000276__c399b882",
+  "native_old_mesh_topology_counts": {
+    "v": 10,
+    "triangle": 16,
+    "polygon": 16
+  },
+  "native_base_material": "plaza_light",
+  "source_guard": {
+    "name": "plaza_light",
+    "n": 4182,
+    "ni": 7956,
+    "ph": 3882320710,
+    "ih": 2739965102
+  },
+  "roughness_notes": "Only use replacement color/packed repeating UV from the addon on the exact original surface; never alter the existing world vertices, curbs, trees or planter faces.",
+  "foliage_original_protected": true,
+  "correspondences": [
+    {
+      "native_face_id": 3,
+      "native_vertex_indices": [
+        5,
+        6,
+        7
+      ],
+      "web_row": 2616,
+      "web_vertex_indices": [
+        1372,
+        1368,
+        1373
+      ],
+      "exact_world_xyz": [
+        [
+          -17.841047286987305,
+          84.93276977539062,
+          0.17499999701976776
+        ],
+        [
+          -21.065998077392578,
+          107.61636352539062,
+          0.17499999701976776
+        ],
+        [
+          -23.058307647705078,
+          80.21923828125,
+          0.17499999701976776
+        ]
+      ]
+    },
+    {
+      "native_face_id": 4,
+      "native_vertex_indices": [
+        5,
+        7,
+        8
+      ],
+      "web_row": 2615,
+      "web_vertex_indices": [
+        1372,
+        1369,
+        1368
+      ],
+      "exact_world_xyz": [
+        [
+          -17.841047286987305,
+          84.93276977539062,
+          0.17499999701976776
+        ],
+        [
+          -1.2836532592773438,
+          105.84579467773438,
+          0.17499999701976776
+        ],
+        [
+          -21.065998077392578,
+          107.61636352539062,
+          0.17499999701976776
+        ]
+      ]
+    },
+    {
+      "native_face_id": 5,
+      "native_vertex_indices": [
+        8,
+        7,
+        9
+      ],
+      "web_row": 2614,
+      "web_vertex_indices": [
+        1372,
+        1370,
+        1369
+      ],
+      "exact_world_xyz": [
+        [
+          -17.841047286987305,
+          84.93276977539062,
+          0.17499999701976776
+        ],
+        [
+          -3.316084861755371,
+          85.35966491699219,
+          0.17499999701976776
+        ],
+        [
+          -1.2836532592773438,
+          105.84579467773438,
+          0.17499999701976776
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+原对象	三角	原材质
+N1_west_source_aperture_wall_panel_joints	4508	DormDetail_panel_joint
+N1_west_source_aperture_wall	1312	V177_dorm_gray_coat
+N1_west_L5_source_window13_transom_02	12	V177_dorm_aluminium
+N1_west_L5_source_window13_transom_01	12	V177_dorm_aluminium
+N1_west_L5_source_window13_transom_00	12	V177_dorm_aluminium
+N1_west_L5_source_window13_mullion_02	12	V177_dorm_aluminium
+N1_west_L5_source_window13_mullion_01	12	V177_dorm_aluminium
+N1_west_L5_source_window13_mullion_00	12	V177_dorm_aluminium
+N1_west_L5_source_window13_glazing	12	V177_dorm_glass
+N1_west_L5_sill13	12	V177_dorm_gray_coat
+N1 · 同色实底（限原窄窗范围）	12	V207 · V177_dorm_gray_coat
+N1 · 窄深灰实面与单侧灰带	20	V207 · N1深灰实底 / V207 · N1窄形受光灰带
+N1 · 下缘略高的宽深灰实面	12	V207 · N1深灰实底

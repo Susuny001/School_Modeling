@@ -1,0 +1,8 @@
+编号	原对象	glTF_mesh	primitive	position_accessor	indices_accessor	旧材质	首绝对三角	末绝对三角	三角数	处置
+01	Window_000270__2559d34f	86	0	172	173	glass	0	11	12	只改这组原背板alpha=.135
+02	Window_000271__de697eb7	86	0	172	173	glass	12	23	12	只改这组原背板alpha=.135
+04	Window_000273__f9018f83	86	0	172	173	glass	36	47	12	只改这组原背板alpha=.135
+05	Window_000274__b0e1eb04	86	0	172	173	glass	48	59	12	只改这组原背板alpha=.135
+06	Window_000275__07bb1b88	86	0	172	173	glass	60	71	12	只改这组原背板alpha=.135
+07	Window_000276__df88449d	86	0	172	173	glass	72	83	12	只改这组原背板alpha=.135
+08	Window_000277__9056f386	86	0	172	173	glass	156	167	12	只改这组原背板alpha=.135

@@ -1,0 +1,28 @@
+{
+  "vertexCount": 222,
+  "tris": 440,
+  "volume": 0.003524994156060262,
+  "rays": 1296,
+  "aboveOld1cm": 1196,
+  "bbox": [
+    [
+      -94.01,
+      -92.51099416677106,
+      0.12250156552962703
+    ],
+    [
+      -92.994,
+      -92.006,
+      0.20888003871088126
+    ]
+  ],
+  "official": "V247",
+  "officialGitBlob": "14b0a69ea11d6062b1f7f2cfc6f829d3a77e7032",
+  "prerequisiteArchiveGitBlob": "91498b24e76316631ccaa9eb4da683f3113d0621",
+  "applyOnlyIfNativePrerequisiteLoaded": true,
+  "requiredExistingCollections": [
+    "安装 · 西南最南拼石四岔西支段",
+    "安装 · 西南最南拼石西支接便道"
+  ],
+  "noGLBMasks": true
+}

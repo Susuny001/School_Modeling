@@ -1,0 +1,485 @@
+{
+  "version": "V247",
+  "officialGitBlob": "14b0a69ea11d6062b1f7f2cfc6f829d3a77e7032",
+  "signedGardenSHA256": "520385973bac5493aed0e5e81c49909f957cca93cc4719cebd4a76c0dacb0e3e",
+  "sourceSupport": [
+    {
+      "j": 3,
+      "old": [
+        59,
+        81,
+        102
+      ],
+      "n": 288,
+      "ni": 432,
+      "p": 4213355733,
+      "i": 891407781
+    },
+    {
+      "j": 4,
+      "old": [
+        85,
+        114,
+        104
+      ],
+      "n": 576,
+      "ni": 864,
+      "p": 587354689,
+      "i": 230406981
+    },
+    {
+      "j": 5,
+      "old": [
+        183,
+        161,
+        122
+      ],
+      "n": 432,
+      "ni": 648,
+      "p": 327032981,
+      "i": 712079413
+    }
+  ],
+  "clearSignedLayers": [
+    "hexRidgeFinialFinish",
+    "hexUpperTileFinish",
+    "hexRidgeCurlFinish",
+    "gardenHexUpperCornerTimbersFinish"
+  ],
+  "noOldMasks": true,
+  "approximateModelDimensions": true,
+  "worldBBox": [
+    [
+      -79.36080169677734,
+      -83.03802490234375,
+      4.388400077819824
+    ],
+    [
+      -78.4844970703125,
+      -83.01488494873047,
+      4.569699764251709
+    ]
+  ],
+  "beads": [
+    {
+      "side": "西",
+      "index": 1,
+      "centerXYZ": [
+        -79.344,
+        -83.0193862915039,
+        4.4005
+      ],
+      "sizeXZ": [
+        0.0336,
+        0.0236
+      ],
+      "support": [
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "西",
+      "index": 2,
+      "centerXYZ": [
+        -79.344,
+        -83.0193862915039,
+        4.4267
+      ],
+      "sizeXZ": [
+        0.0336,
+        0.0236
+      ],
+      "support": [
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "西",
+      "index": 3,
+      "centerXYZ": [
+        -79.344,
+        -83.0193862915039,
+        4.4529
+      ],
+      "sizeXZ": [
+        0.0336,
+        0.0236
+      ],
+      "support": [
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "西",
+      "index": 4,
+      "centerXYZ": [
+        -79.344,
+        -83.0262222290039,
+        4.4791
+      ],
+      "sizeXZ": [
+        0.0336,
+        0.0236
+      ],
+      "support": [
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "西",
+      "index": 5,
+      "centerXYZ": [
+        -79.344,
+        -83.0262222290039,
+        4.5053
+      ],
+      "sizeXZ": [
+        0.0336,
+        0.0236
+      ],
+      "support": [
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "西",
+      "index": 6,
+      "centerXYZ": [
+        -79.344,
+        -83.0262222290039,
+        4.5315
+      ],
+      "sizeXZ": [
+        0.0336,
+        0.0236
+      ],
+      "support": [
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "西",
+      "index": 7,
+      "centerXYZ": [
+        -79.344,
+        -83.0262222290039,
+        4.5577000000000005
+      ],
+      "sizeXZ": [
+        0.0336,
+        0.0236
+      ],
+      "support": [
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "东",
+      "index": 1,
+      "centerXYZ": [
+        -78.5005,
+        -83.0193862915039,
+        4.4
+      ],
+      "sizeXZ": [
+        0.032,
+        0.0232
+      ],
+      "support": [
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "东",
+      "index": 2,
+      "centerXYZ": [
+        -78.5005,
+        -83.0193862915039,
+        4.42635
+      ],
+      "sizeXZ": [
+        0.032,
+        0.0232
+      ],
+      "support": [
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "东",
+      "index": 3,
+      "centerXYZ": [
+        -78.5005,
+        -83.0193862915039,
+        4.4527
+      ],
+      "sizeXZ": [
+        0.032,
+        0.0232
+      ],
+      "support": [
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0193862915039,
+          "formal hex batch 4"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "东",
+      "index": 4,
+      "centerXYZ": [
+        -78.5005,
+        -83.0262222290039,
+        4.47905
+      ],
+      "sizeXZ": [
+        0.032,
+        0.0232
+      ],
+      "support": [
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "东",
+      "index": 5,
+      "centerXYZ": [
+        -78.5005,
+        -83.0262222290039,
+        4.505400000000001
+      ],
+      "sizeXZ": [
+        0.032,
+        0.0232
+      ],
+      "support": [
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "东",
+      "index": 6,
+      "centerXYZ": [
+        -78.5005,
+        -83.0262222290039,
+        4.531750000000001
+      ],
+      "sizeXZ": [
+        0.032,
+        0.0232
+      ],
+      "support": [
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    },
+    {
+      "side": "东",
+      "index": 7,
+      "centerXYZ": [
+        -78.5005,
+        -83.0262222290039,
+        4.5581000000000005
+      ],
+      "sizeXZ": [
+        0.032,
+        0.0232
+      ],
+      "support": [
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ],
+        [
+          -83.0262222290039,
+          "formal hex batch 3"
+        ]
+      ],
+      "tipDepth": 0.0118,
+      "attachmentDepth": 0.0045
+    }
+  ],
+  "meshParts": [
+    {
+      "name": "正南05 · 西边七粒浅赭边珠",
+      "verts": 350,
+      "tri": 672,
+      "payloadFNV": 3681157844
+    },
+    {
+      "name": "正南05 · 东边七粒浅赭边珠",
+      "verts": 350,
+      "tri": 672,
+      "payloadFNV": 2586618914
+    }
+  ]
+}
